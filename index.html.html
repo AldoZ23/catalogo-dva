@@ -1,0 +1,3116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo Técnico DVA · Motores WEG W22 IE3 (50 Hz)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       SISTEMA DE DISEÑO: CATÁLOGO TÉCNICO INDUSTRIAL / ESTACIÓN DIN-SWISS
+       ========================================================================= */
+    :root {
+      --bg-paper: #EFECE6;
+      --bg-ivory: #FAF8F4;
+      --bg-ivory-alt: #F4F1EA;
+      --bg-graphite: #161A1E;
+      --bg-cad: #151A1F;
+      --border-hair: #D4CEC2;
+      --border-strong: #B8B0A0;
+      --ink-primary: #16181A;
+      --ink-muted: #5A6068;
+      --ink-light: #8A8F96;
+      --accent-vermilion: #C84316;
+      --accent-vermilion-soft: rgba(200, 67, 22, 0.10);
+      --accent-teal: #0E5A6D;
+      --accent-teal-soft: rgba(14, 90, 109, 0.10);
+      --status-valid: #1F6E43;
+      --status-valid-bg: rgba(31, 110, 67, 0.10);
+      --status-warn: #B36B00;
+      --status-warn-bg: rgba(179, 107, 0, 0.11);
+      --status-err: #A63429;
+      --status-err-bg: rgba(166, 52, 41, 0.10);
+      --radius-crisp: 2px;
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font-display: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tnum {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Scrollbars técnicos */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-paper);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 1px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--ink-muted);
+    }
+
+    /* =========================================================================
+       HEADER / PLACA DE IDENTIFICACIÓN INDUSTRIAL
+       ========================================================================= */
+    .top-nameplate {
+      background-color: var(--bg-graphite);
+      color: var(--bg-ivory);
+      border-bottom: 2px solid var(--accent-vermilion);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nameplate-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(250, 248, 244, 0.22);
+      background: rgba(200, 67, 22, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: var(--radius-crisp);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--bg-ivory);
+      line-height: 1.2;
+    }
+
+    .brand-title span {
+      color: #E87D57;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #A2A9B1;
+      letter-spacing: 0.03em;
+      margin-top: 2px;
+    }
+
+    .nameplate-specs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spec-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border: 1px solid rgba(250, 248, 244, 0.16);
+      color: #D2D7DC;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius-crisp);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-crisp);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-dark-ghost {
+      background: transparent;
+      border-color: rgba(250, 248, 244, 0.25);
+      color: var(--bg-ivory);
+    }
+    .btn-dark-ghost:hover {
+      background: rgba(250, 248, 244, 0.09);
+      border-color: rgba(250, 248, 244, 0.45);
+    }
+
+    .btn-vermilion {
+      background: var(--accent-vermilion);
+      border-color: var(--accent-vermilion);
+      color: #FFFFFF;
+    }
+    .btn-vermilion:hover {
+      background: #AD3811;
+      border-color: #AD3811;
+    }
+
+    .btn-outline {
+      background: var(--bg-ivory);
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+    .btn-outline:hover {
+      background: var(--bg-paper);
+      border-color: var(--ink-primary);
+    }
+
+    /* =========================================================================
+       CONTENEDOR PRINCIPAL
+       ========================================================================= */
+    .shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 16px 20px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* =========================================================================
+       CONSOLA DE FILTROS INSTRUMENTAL (ESTRICTAMENTE 3 PARÁMETROS)
+       ========================================================================= */
+    .filter-console {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-crisp);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      border-bottom: 1px solid var(--border-hair);
+    }
+
+    .filter-cell {
+      padding: 14px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-cell + .filter-cell {
+      border-left: 1px solid var(--border-hair);
+    }
+
+    .cell-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .micro-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .micro-label .num {
+      color: var(--accent-vermilion);
+      margin-right: 4px;
+    }
+
+    .range-readout {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .free-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 1px 6px;
+      background: var(--accent-vermilion-soft);
+      color: var(--accent-vermilion);
+      border: 1px solid rgba(200, 67, 22, 0.3);
+      border-radius: var(--radius-crisp);
+      margin-left: 6px;
+    }
+
+    /* Histograma + Dual Range Slider */
+    .histo-slider-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .histo-svg {
+      width: 100%;
+      height: 36px;
+      display: block;
+    }
+
+    .dual-slider {
+      position: relative;
+      height: 22px;
+      display: flex;
+      align-items: center;
+    }
+
+    .slider-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--border-hair);
+    }
+
+    .slider-fill {
+      position: absolute;
+      height: 3px;
+      background: var(--accent-vermilion);
+    }
+
+    .slider-fill.teal {
+      background: var(--accent-teal);
+    }
+
+    .dual-slider input[type="range"] {
+      position: absolute;
+      width: 100%;
+      height: 22px;
+      margin: 0;
+      background: transparent;
+      pointer-events: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .dual-slider input[type="range"]::-webkit-slider-thumb {
+      pointer-events: all;
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 18px;
+      background: var(--bg-graphite);
+      border: 1px solid var(--bg-graphite);
+      border-radius: 1px;
+      cursor: ew-resize;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      transition: background-color 0.1s ease;
+    }
+    .dual-slider input[type="range"]::-webkit-slider-thumb:hover {
+      background: var(--accent-vermilion);
+      border-color: var(--accent-vermilion);
+    }
+    .dual-slider input[type="range"]::-moz-range-thumb {
+      pointer-events: all;
+      width: 13px;
+      height: 18px;
+      background: var(--bg-graphite);
+      border: 1px solid var(--bg-graphite);
+      border-radius: 1px;
+      cursor: ew-resize;
+    }
+
+    .zone-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--ink-light);
+      margin-top: 1px;
+    }
+
+    .num-inputs-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .num-field {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      border-radius: var(--radius-crisp);
+      padding: 0 8px;
+      height: 30px;
+    }
+    .num-field:focus-within {
+      border-color: var(--ink-primary);
+    }
+    .num-field span {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-light);
+      text-transform: uppercase;
+      margin-right: 6px;
+    }
+    .num-field input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      background: transparent;
+      text-align: right;
+    }
+
+    /* Botones preset IEC dentro del panel 01 Peso */
+    .preset-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .preset-btn {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 5px 4px;
+      border: 1px solid var(--border-hair);
+      background: var(--bg-ivory-alt);
+      color: var(--ink-muted);
+      border-radius: var(--radius-crisp);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.1s ease;
+      line-height: 1.25;
+    }
+    .preset-btn:hover {
+      border-color: var(--ink-primary);
+      color: var(--ink-primary);
+    }
+    .preset-btn.active {
+      background: var(--bg-graphite);
+      border-color: var(--bg-graphite);
+      color: var(--bg-ivory);
+      font-weight: 600;
+    }
+    .preset-btn small {
+      display: block;
+      font-size: 9px;
+      opacity: 0.75;
+      margin-top: 1px;
+    }
+
+    /* Selector segmentado de Velocidad (03) */
+    .speed-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .speed-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border: 1px solid var(--border-hair);
+      background: var(--bg-ivory-alt);
+      border-radius: var(--radius-crisp);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.1s ease;
+    }
+    .speed-btn:hover {
+      border-color: var(--ink-primary);
+    }
+    .speed-btn.active {
+      background: var(--bg-graphite);
+      border-color: var(--bg-graphite);
+      color: var(--bg-ivory);
+    }
+    .speed-btn-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .speed-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .speed-count {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: var(--radius-crisp);
+      background: rgba(22, 24, 26, 0.08);
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .speed-btn.active .speed-count {
+      background: var(--accent-vermilion);
+      color: #FFFFFF;
+    }
+    .speed-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+    .speed-btn.active .speed-sub {
+      color: #B6BDC4;
+    }
+
+    /* Franja de utilidades debajo de los 3 parámetros */
+    .utility-strip {
+      padding: 10px 18px;
+      background: var(--bg-ivory-alt);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .utility-left, .utility-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 220px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-light);
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      height: 31px;
+      padding: 0 10px 0 30px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      border-radius: var(--radius-crisp);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-primary);
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--ink-primary);
+    }
+
+    /* Switch mecánico para motores sin solución */
+    .mech-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-ivory);
+      border-radius: var(--radius-crisp);
+      cursor: pointer;
+      user-select: none;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+    .mech-toggle.active {
+      border-color: var(--status-warn);
+      background: var(--status-warn-bg);
+      color: #6B3F00;
+    }
+    .mech-toggle input {
+      display: none;
+    }
+    .switch-rail {
+      width: 32px;
+      height: 16px;
+      background: #C4BEB2;
+      border-radius: 1px;
+      position: relative;
+      transition: background-color 0.15s ease;
+    }
+    .switch-rail::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      background: #FFFFFF;
+      border-radius: 1px;
+      transition: transform 0.15s ease;
+    }
+    .mech-toggle input:checked + .switch-rail {
+      background: var(--status-warn);
+    }
+    .mech-toggle input:checked + .switch-rail::after {
+      transform: translateX(16px);
+    }
+
+    .sort-select {
+      height: 31px;
+      padding: 0 8px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      border-radius: var(--radius-crisp);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-primary);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .live-readout {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .live-readout strong {
+      color: var(--ink-primary);
+    }
+
+    /* =========================================================================
+       WORKBENCH MASTER-DETAIL (36% ÍNDICE | 64% HOJA TÉCNICA)
+       ========================================================================= */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(320px, 36%) minmax(0, 64%);
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* PANEL IZQUIERDO: ÍNDICE TÉCNICO DE MOTORES */
+    .index-panel {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-crisp);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 76px;
+      max-height: calc(100vh - 96px);
+      overflow: hidden;
+    }
+
+    .index-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hair);
+      background: var(--bg-ivory-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .index-table-wrap {
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .index-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    .index-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--bg-ivory-alt);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 7px 8px;
+      text-align: left;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .index-table thead th.r,
+    .index-table tbody td.r {
+      text-align: right;
+    }
+
+    .index-table tbody tr {
+      border-bottom: 1px solid var(--border-hair);
+      cursor: pointer;
+      transition: background-color 0.08s ease;
+    }
+
+    .index-table tbody tr td {
+      padding: 8px 8px;
+      vertical-align: middle;
+    }
+
+    .index-table tbody tr td:first-child {
+      border-left: 3px solid transparent;
+      padding-left: 10px;
+    }
+
+    .index-table tbody tr:hover {
+      background: #ECE7DC;
+    }
+    .index-table tbody tr:hover td:first-child {
+      border-left-color: var(--accent-vermilion);
+    }
+
+    .index-table tbody tr.selected {
+      background: var(--bg-graphite);
+      color: var(--bg-ivory);
+    }
+    .index-table tbody tr.selected td:first-child {
+      border-left-color: var(--accent-vermilion);
+    }
+    .index-table tbody tr.selected .muted-cell {
+      color: #A2A9B1;
+    }
+
+    .dva-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 5px;
+      border-radius: var(--radius-crisp);
+      white-space: nowrap;
+    }
+    .dva-dot.op2 {
+      background: var(--status-valid-bg);
+      color: var(--status-valid);
+    }
+    .dva-dot.op1 {
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+    }
+    .dva-dot.op0 {
+      background: var(--status-err-bg);
+      color: var(--status-err);
+    }
+    .index-table tbody tr.selected .dva-dot.op2 {
+      background: rgba(52, 211, 153, 0.18);
+      color: #6EE7B7;
+    }
+    .index-table tbody tr.selected .dva-dot.op1 {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7DD3FC;
+    }
+    .index-table tbody tr.selected .dva-dot.op0 {
+      background: rgba(248, 113, 113, 0.22);
+      color: #FCA5A5;
+    }
+
+    /* =========================================================================
+       PANEL DERECHO: HOJA DE ESPECIFICACIÓN TÉCNICA (DOSSIER)
+       ========================================================================= */
+    .dossier {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sheet-card {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-crisp);
+    }
+
+    .sheet-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-hair);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .motor-designation {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      line-height: 1.15;
+    }
+
+    .motor-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .tag-chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-crisp);
+      color: var(--ink-primary);
+      background: var(--bg-ivory-alt);
+    }
+    .tag-chip.teal {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+      background: var(--accent-teal-soft);
+    }
+    .tag-chip.vermilion {
+      border-color: var(--accent-vermilion);
+      color: var(--accent-vermilion);
+      background: var(--accent-vermilion-soft);
+    }
+
+    .safe-band-box {
+      border: 1px solid var(--accent-teal);
+      background: var(--accent-teal-soft);
+      padding: 8px 12px;
+      border-radius: var(--radius-crisp);
+      text-align: right;
+    }
+    .safe-band-box .lbl {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+    }
+    .safe-band-box .val {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-top: 2px;
+    }
+
+    /* Franja técnica de 2 filas (9 métricas) */
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-bottom: 1px solid var(--border-hair);
+    }
+    .spec-strip.row2 {
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: none;
+    }
+
+    .spec-cell {
+      padding: 10px 14px;
+      border-right: 1px solid var(--border-hair);
+    }
+    .spec-cell:last-child {
+      border-right: none;
+    }
+    .spec-cell .k {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .spec-cell .v {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-top: 2px;
+    }
+    .spec-cell .s {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-light);
+    }
+
+    /* Comparativa DVA Opción 01 vs Opción 02 */
+    .section-bar {
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border-hair);
+      background: var(--bg-ivory-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dva-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding: 16px 18px;
+    }
+
+    .dva-card {
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      border-radius: var(--radius-crisp);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+      position: relative;
+    }
+    .dva-card:hover {
+      border-color: var(--ink-primary);
+    }
+    .dva-card.active {
+      border: 2px solid var(--accent-vermilion);
+      padding: 13px 15px;
+      background: #FFFDFB;
+    }
+
+    .dva-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-hair);
+      margin-bottom: 12px;
+    }
+
+    .dva-opt-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    .dva-active-flag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      background: var(--accent-vermilion);
+      color: #FFFFFF;
+      border-radius: var(--radius-crisp);
+    }
+
+    .dva-dims {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .dim-box {
+      padding: 8px 10px;
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-crisp);
+    }
+    .dim-box .dl {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+    .dim-box .dv {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-top: 2px;
+    }
+    .dim-box .ds {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+
+    .dva-checks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hair);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--status-valid);
+    }
+
+    .dva-note-card {
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-ivory-alt);
+      border-radius: var(--radius-crisp);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Diagnóstico sin solución */
+    .diag-box {
+      padding: 16px 18px;
+      background: var(--status-err-bg);
+      border-top: 2px solid var(--status-err);
+    }
+    .diag-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--status-err);
+      margin-bottom: 6px;
+    }
+    .diag-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .diag-subcard {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-hair);
+      padding: 10px 12px;
+      border-radius: var(--radius-crisp);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    /* =========================================================================
+       CAD VIEWPORT OSCURO + GRÁFICA FRF
+       ========================================================================= */
+    .viz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .cad-panel {
+      background: var(--bg-cad);
+      border: 1px solid #2A3138;
+      border-radius: var(--radius-crisp);
+      color: #E2E6EA;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cad-bar {
+      padding: 10px 14px;
+      border-bottom: 1px solid #2A3138;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cad-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-crisp);
+      overflow: hidden;
+      background: var(--bg-ivory);
+    }
+    .seg-group.dark {
+      border-color: #3D4752;
+      background: #1B2128;
+    }
+
+    .seg-btn {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+      white-space: nowrap;
+    }
+    .seg-btn + .seg-btn {
+      border-left: 1px solid var(--border-strong);
+    }
+    .seg-btn.active {
+      background: var(--bg-graphite);
+      color: var(--bg-ivory);
+    }
+
+    .seg-group.dark .seg-btn {
+      color: #9AA3AD;
+    }
+    .seg-group.dark .seg-btn + .seg-btn {
+      border-left-color: #3D4752;
+    }
+    .seg-group.dark .seg-btn.active {
+      background: var(--accent-teal);
+      color: #FAF8F4;
+    }
+    .seg-group.dark .seg-btn.active.warn-mode {
+      background: var(--accent-vermilion);
+      color: #FFFFFF;
+    }
+
+    .cad-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9AA3AD;
+    }
+
+    .cad-btn {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-crisp);
+      border: 1px solid #3D4752;
+      background: #1F262E;
+      color: #FAF8F4;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.12s ease;
+    }
+    .cad-btn:hover {
+      border-color: var(--accent-vermilion);
+    }
+    .cad-btn.running {
+      background: var(--accent-vermilion);
+      border-color: var(--accent-vermilion);
+      color: #FFFFFF;
+    }
+
+    .cad-stage {
+      padding: 8px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 255px;
+    }
+
+    .cad-footer {
+      padding: 8px 14px;
+      border-top: 1px solid #2A3138;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #8E98A2;
+    }
+
+    /* Gráfica FRF en papel técnico marfil */
+    .frf-panel {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-crisp);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .frf-stage {
+      position: relative;
+      padding: 10px 12px 6px;
+      flex: 1;
+      min-height: 255px;
+      display: flex;
+      align-items: center;
+    }
+
+    .frf-note {
+      padding: 6px 14px;
+      border-top: 1px solid var(--border-hair);
+      background: var(--bg-ivory);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .frf-tooltip {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: var(--bg-graphite);
+      color: var(--bg-ivory);
+      border: 1px solid #353D45;
+      padding: 6px 9px;
+      border-radius: var(--radius-crisp);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      pointer-events: none;
+      display: none;
+      line-height: 1.4;
+    }
+
+    /* =========================================================================
+       ACORDEÓN: MATRIZ DE VERIFICACIÓN (23 BARRAS)
+       ========================================================================= */
+    .accordion-trigger {
+      width: 100%;
+      padding: 12px 18px;
+      background: var(--bg-ivory-alt);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink-primary);
+    }
+    .accordion-trigger:hover {
+      background: #ECE7DC;
+    }
+
+    .sweep-wrap {
+      overflow-x: auto;
+      border-top: 1px solid var(--border-hair);
+      display: none;
+    }
+    .sweep-wrap.open {
+      display: block;
+    }
+
+    .sweep-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      min-width: 720px;
+    }
+    .sweep-table th {
+      background: var(--bg-ivory-alt);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 8px 10px;
+      text-align: right;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .sweep-table th:first-child,
+    .sweep-table th:nth-child(8),
+    .sweep-table th:nth-child(9),
+    .sweep-table td:first-child,
+    .sweep-table td:nth-child(8),
+    .sweep-table td:nth-child(9) {
+      text-align: left;
+    }
+    .sweep-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border-hair);
+      text-align: right;
+    }
+    .sweep-table tr.row-op1 {
+      background: rgba(31, 110, 67, 0.11);
+      font-weight: 600;
+    }
+    .sweep-table tr.row-op2 {
+      background: rgba(14, 90, 109, 0.10);
+      font-weight: 600;
+    }
+    .fail-val {
+      color: var(--status-err);
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       MODAL DE PARÁMETROS DEL MODELO
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 26, 30, 0.68);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      background: var(--bg-ivory);
+      border: 1px solid var(--bg-graphite);
+      border-radius: var(--radius-crisp);
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       RESPONSIVE
+       ========================================================================= */
+    @media (max-width: 1180px) {
+      .filter-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .filter-cell:nth-child(3) {
+        grid-column: span 2;
+        border-left: none;
+        border-top: 1px solid var(--border-hair);
+      }
+      .speed-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .workbench {
+        grid-template-columns: 1fr;
+      }
+      .index-panel {
+        position: static;
+        max-height: 360px;
+      }
+      .viz-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .filter-grid {
+        grid-template-columns: 1fr;
+      }
+      .filter-cell + .filter-cell {
+        border-left: none;
+        border-top: 1px solid var(--border-hair);
+      }
+      .filter-cell:nth-child(3) {
+        grid-column: span 1;
+      }
+      .speed-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .dva-compare-grid,
+      .diag-grid {
+        grid-template-columns: 1fr;
+      }
+      .spec-strip,
+      .spec-strip.row2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .spec-cell {
+        border-bottom: 1px solid var(--border-hair);
+      }
+      .nameplate-specs {
+        display: none;
+      }
+    }
+
+    /* =========================================================================
+       IMPRESIÓN LIMPIA DE FICHA TÉCNICA
+       ========================================================================= */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .shell {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .workbench {
+        display: block !important;
+      }
+      .sheet-card, .frf-panel, .cad-panel {
+        break-inside: avoid;
+        margin-bottom: 12px;
+      }
+      .sweep-wrap {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       PLACA SUPERIOR (HEADER INDUSTRIAL)
+       ========================================================================= -->
+  <header class="top-nameplate">
+    <div class="nameplate-inner">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E87D57" stroke-width="2" stroke-linecap="square">
+            <path d="M2 12h4l3-7 4 14 3-9 2 2h4" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Catálogo Técnico DVA <span>·</span> Motores WEG W22 IE3 (50 Hz)</h1>
+          <div class="brand-sub">DIN / ISO 1940-1 · Viga cilíndrica ASTM A36 en voladizo · Modelo 2 GDL sin amortiguamiento</div>
+        </div>
+      </div>
+
+      <div class="nameplate-specs no-print">
+        <span class="spec-tag">ASTM A36 · E=200 GPa</span>
+        <span class="spec-tag">μ = 0.05</span>
+        <span class="spec-tag">L/d ≥ 10</span>
+        <span class="spec-tag">Mo/mo &gt; 2.3</span>
+        <span class="spec-tag">G6.3</span>
+      </div>
+
+      <div class="header-actions no-print">
+        <button id="btn-open-modal" type="button" class="btn btn-dark-ghost">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          Modelo 2 GDL
+        </button>
+        <button id="btn-print-top" type="button" class="btn btn-vermilion">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Imprimir ficha
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+
+    <!-- =======================================================================
+         CONSOLA DE FILTROS (ESTRICTAMENTE 3 PARÁMETROS UNIFICADOS)
+         ======================================================================= -->
+    <section class="filter-console no-print" aria-label="Consola de selección de motor">
+      <div class="filter-grid">
+
+        <!-- 01 / PESO DEL MOTOR (UNIFICADO: SLIDER 3 ZONAS + HISTOGRAMA + ATAJOS IEC) -->
+        <div class="filter-cell">
+          <div class="cell-head">
+            <span class="micro-label"><span class="num">01 /</span> Peso del motor (kg)</span>
+            <div style="display:flex;align-items:center;">
+              <span id="weight-readout" class="range-readout">5 – 1970 kg</span>
+              <span id="weight-free-badge" class="free-badge" style="display:none;">Rango libre</span>
+            </div>
+          </div>
+
+          <div class="histo-slider-block">
+            <svg id="weight-histo" class="histo-svg" viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="dual-slider">
+              <div class="slider-track"></div>
+              <div id="weight-fill" class="slider-fill"></div>
+              <input id="weight-min-slider" type="range" min="0" max="3000" step="1" value="0" aria-label="Peso mínimo kg" />
+              <input id="weight-max-slider" type="range" min="0" max="3000" step="1" value="3000" aria-label="Peso máximo kg" />
+            </div>
+            <div class="zone-ticks">
+              <span>5 kg</span>
+              <span>100 kg</span>
+              <span>1000 kg</span>
+              <span>1970 kg</span>
+            </div>
+          </div>
+
+          <div class="num-inputs-row">
+            <label class="num-field">
+              <span>Mín</span>
+              <input id="weight-min-input" type="number" min="5" max="1970" step="1" value="5" />
+            </label>
+            <label class="num-field">
+              <span>Máx</span>
+              <input id="weight-max-input" type="number" min="5" max="1970" step="1" value="1970" />
+            </label>
+          </div>
+
+          <div class="preset-strip" role="group" aria-label="Atajos IEC 60034-14 de peso">
+            <button type="button" class="preset-btn active" data-preset="ALL">Todos<small>5–1970</small></button>
+            <button type="button" class="preset-btn" data-preset="LIGERO">Ligero<small>&lt;100 kg</small></button>
+            <button type="button" class="preset-btn" data-preset="MEDIO">Medio<small>100–999</small></button>
+            <button type="button" class="preset-btn" data-preset="PESADO">Pesado<small>≥1000</small></button>
+          </div>
+        </div>
+
+        <!-- 02 / LARGO DE CARCASA L (mm) -->
+        <div class="filter-cell">
+          <div class="cell-head">
+            <span class="micro-label"><span class="num">02 /</span> Largo de carcasa L (mm)</span>
+            <span id="length-readout" class="range-readout">216 – 1412 mm</span>
+          </div>
+
+          <div class="histo-slider-block">
+            <svg id="length-histo" class="histo-svg" viewBox="0 0 240 36" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="dual-slider">
+              <div class="slider-track"></div>
+              <div id="length-fill" class="slider-fill teal"></div>
+              <input id="length-min-slider" type="range" min="216" max="1412" step="1" value="216" aria-label="Largo mínimo mm" />
+              <input id="length-max-slider" type="range" min="216" max="1412" step="1" value="1412" aria-label="Largo máximo mm" />
+            </div>
+            <div class="zone-ticks">
+              <span>216 mm (63)</span>
+              <span>814 mm</span>
+              <span>1412 mm (355M/L)</span>
+            </div>
+          </div>
+
+          <div class="num-inputs-row">
+            <label class="num-field">
+              <span>Mín</span>
+              <input id="length-min-input" type="number" min="216" max="1412" step="1" value="216" />
+            </label>
+            <label class="num-field">
+              <span>Máx</span>
+              <input id="length-max-input" type="number" min="216" max="1412" step="1" value="1412" />
+            </label>
+          </div>
+
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--ink-muted);margin-top:auto;">
+            Restricción geométrica física: <strong style="color:var(--ink-primary);">L<sub>barra</sub> ≤ L<sub>carcasa</sub></strong>
+          </div>
+        </div>
+
+        <!-- 03 / VELOCIDAD NOMINAL (RPM) -->
+        <div class="filter-cell">
+          <div class="cell-head">
+            <span class="micro-label"><span class="num">03 /</span> Velocidad nominal (RPM)</span>
+            <span class="mono" style="font-size:10.5px;color:var(--ink-muted);">Red 50 Hz</span>
+          </div>
+
+          <div class="speed-grid" role="group" aria-label="Selector de velocidad nominal">
+            <button type="button" class="speed-btn active" data-speed="ALL">
+              <div class="speed-btn-top">
+                <span class="speed-title">Todas</span>
+                <span id="cnt-speed-ALL" class="speed-count">143</span>
+              </div>
+              <span class="speed-sub">900–2985 RPM</span>
+            </button>
+            <button type="button" class="speed-btn" data-speed="6P">
+              <div class="speed-btn-top">
+                <span class="speed-title">6P · ~1000</span>
+                <span id="cnt-speed-6P" class="speed-count">46</span>
+              </div>
+              <span class="speed-sub">900–994 RPM</span>
+            </button>
+            <button type="button" class="speed-btn" data-speed="4P">
+              <div class="speed-btn-top">
+                <span class="speed-title">4P · ~1500</span>
+                <span id="cnt-speed-4P" class="speed-count">61</span>
+              </div>
+              <span class="speed-sub">1380–1492 RPM</span>
+            </button>
+            <button type="button" class="speed-btn" data-speed="2P">
+              <div class="speed-btn-top">
+                <span class="speed-title">2P · ~3000</span>
+                <span id="cnt-speed-2P" class="speed-count">36</span>
+              </div>
+              <span class="speed-sub">2820–2985 RPM</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRANJA COMPACTA DE UTILIDADES -->
+      <div class="utility-strip">
+        <div class="utility-left">
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="search-frame" type="text" placeholder="Buscar carcasa, ej. 355M/L..." />
+          </div>
+
+          <label id="toggle-nosol-wrap" class="mech-toggle" for="toggle-nosol">
+            <input id="toggle-nosol" type="checkbox" />
+            <span class="switch-rail"></span>
+            <span>Incluir sin solución comercial <strong class="mono">(24)</strong></span>
+          </label>
+        </div>
+
+        <div class="utility-right">
+          <div id="live-readout" class="live-readout"></div>
+
+          <select id="sort-select" class="sort-select" aria-label="Ordenar motores">
+            <option value="weight-asc">Peso ↑</option>
+            <option value="weight-desc">Peso ↓</option>
+            <option value="length-asc">Largo carcasa ↑</option>
+            <option value="rpm-asc">Velocidad RPM ↑</option>
+            <option value="frame-asc">Carcasa A–Z</option>
+          </select>
+
+          <button id="btn-reset" type="button" class="btn btn-outline">Restablecer</button>
+          <button id="btn-export-csv" type="button" class="btn btn-outline">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Exportar CSV
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         WORKBENCH PRINCIPAL: ÍNDICE (36%) + HOJA DE ESPECIFICACIÓN (64%)
+         ======================================================================= -->
+    <div class="workbench">
+
+      <!-- PANEL IZQUIERDO: ÍNDICE DE MOTORES -->
+      <aside class="index-panel no-print" aria-label="Índice de motores filtrados">
+        <div class="index-head">
+          <span class="micro-label">Índice de Motores Compatibles</span>
+          <span id="index-count-badge" class="mono" style="font-size:11px;font-weight:700;color:var(--accent-vermilion);">143 REG.</span>
+        </div>
+        <div class="index-table-wrap">
+          <table class="index-table">
+            <thead>
+              <tr>
+                <th>Carcasa</th>
+                <th class="r">Peso</th>
+                <th class="r">Largo</th>
+                <th class="r">RPM</th>
+                <th class="r">DVA</th>
+              </tr>
+            </thead>
+            <tbody id="motor-tbody"></tbody>
+          </table>
+        </div>
+      </aside>
+
+      <!-- PANEL DERECHO: HOJA DE ESPECIFICACIÓN TÉCNICA -->
+      <section id="dossier-panel" class="dossier" aria-label="Hoja de especificación técnica DVA"></section>
+
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       MODAL: MODELO ANALÍTICO 2 GDL
+       ========================================================================= -->
+  <div id="model-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-box">
+      <div class="section-bar" style="background:var(--bg-graphite);color:var(--bg-ivory);border-bottom-color:var(--accent-vermilion);">
+        <span id="modal-heading" class="micro-label" style="color:var(--bg-ivory);">Especificación del Modelo Analítico 2 GDL</span>
+        <button id="btn-close-modal" type="button" class="btn btn-dark-ghost" style="padding:3px 8px;font-size:11px;">Cerrar [ESC]</button>
+      </div>
+      <div style="padding:18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;font-size:13px;">
+        <p style="color:var(--ink-muted);">
+          Motor de cálculo idéntico a <span class="mono" style="color:var(--ink-primary);">dva_parametros.m</span> y <span class="mono" style="color:var(--ink-primary);">dva_calcular.m</span>. El absorbedor consiste en una barra cilíndrica sólida de acero ASTM A36 en voladizo con contrapeso concentrado en el extremo libre, sintonizada a la frecuencia de excitación 1X (<span class="mono">ω₂ = ω</span>).
+        </p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div style="border:1px solid var(--border-hair);padding:12px;background:#FFFFFF;">
+            <div class="micro-label" style="margin-bottom:6px;">Constantes Fijas</div>
+            <div class="mono" style="font-size:11.5px;line-height:1.7;">
+              Material: Acero ASTM A36<br/>
+              E = 200 × 10⁹ Pa · ρ = 7850 kg/m³<br/>
+              μ = m₂ / m₁ = 0.05 (5%)<br/>
+              f<sub>eq</sub> = 33 / 140 (≈ 23.57%)<br/>
+              ISO 1940-1 G6.3: G = 6.3×10⁻³ m/s<br/>
+              r<sub>rotor</sub> = 0.70 · H
+            </div>
+          </div>
+          <div style="border:1px solid var(--border-hair);padding:12px;background:#FFFFFF;">
+            <div class="micro-label" style="margin-bottom:6px;">4 Criterios de Validación</div>
+            <div class="mono" style="font-size:11.5px;line-height:1.7;">
+              1. Esbeltez: <strong>L / d ≥ 10</strong><br/>
+              2. Masa conc.: <strong>M<sub>o</sub> &gt; 0 y M<sub>o</sub>/m<sub>o</sub> &gt; 2.3</strong><br/>
+              3. Espacio: <strong>L ≤ L<sub>carcasa</sub></strong><br/>
+              4. Linealidad: <strong>|X₂| / L &lt; 0.05</strong>
+            </div>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--border-hair);padding:12px;background:var(--bg-ivory-alt);font-family:var(--font-mono);font-size:11.5px;line-height:1.7;">
+          f<sub>e</sub> = N / 60 &nbsp;|&nbsp; ω = 2π·f<sub>e</sub> &nbsp;|&nbsp; m₂ = μ·m₁ &nbsp;|&nbsp; k₂ = m₂·ω²<br/>
+          I = π·d⁴ / 64 &nbsp;|&nbsp; L = (3·E·I / k₂)<sup>1/3</sup> &nbsp;|&nbsp; m<sub>o</sub> = ρ·(πd²/4)·L &nbsp;|&nbsp; M<sub>o</sub> = m₂ − (33/140)·m<sub>o</sub><br/>
+          m<sub>rotor</sub> = 2·J / (0.70·H)² &nbsp;|&nbsp; F₀ = m<sub>rotor</sub>·G·ω &nbsp;|&nbsp; |X₂| = F₀ / k₂<br/>
+          N<sub>1,2</sub> = N · √[ (1 + μ/2) ∓ √((1 + μ/2)² − 1) ] &nbsp;→&nbsp; 0.8944·N y 1.1180·N
+        </div>
+
+        <div style="border-left:3px solid var(--status-warn);background:var(--status-warn-bg);padding:10px 12px;font-size:12px;color:#5C3700;">
+          <strong>Alcance del proyecto:</strong> Se evalúa exclusivamente el dimensionamiento dinámico-geométrico y las hipótesis del modelo lineal de 2 GDL. No incluye criterios de falla mecánica (esfuerzos máximos en el empotramiento ni verificación por fatiga).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MOTOR DE CÁLCULO, FILTROS UNIFICADOS Y VISUALIZACIONES
+       ========================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. BASE DE DATOS EXACTA (167 MOTORES WEG W22 IE3 50 Hz)
+         [carcasa, m1_kg, rpm, J_kgm2, L_carcasa_mm, H_mm]
+         ----------------------------------------------------------------------- */
+      const RAW_MOTORS = [["63",6.9,2875,0.0001,216,63],["63",8,2860,0.0002,216,63],["63",7.9,2820,0.0002,216,63],["71",10.5,2820,0.0004,250,71],["71",11,2830,0.0005,250,71],["80",14.1,2860,0.0008,277,80],["L80",15,2855,0.0009,301,80],["90S",21.5,2885,0.002,305,90],["L90L",24.5,2900,0.0026,360,90],["100L",35,2915,0.0064,376,100],["112M",41,2910,0.0081,394,112],["132S",62,2940,0.018,452,132],["132S",70,2925,0.0234,452,132],["132M",84,2925,0.0303,489,132],["160M",115,2955,0.0482,598,160],["160M",120,2950,0.0551,598,160],["160L",135,2955,0.0663,642,160],["180M",170,2960,0.0968,664,180],["200L",235,2970,0.1703,767,200],["200L",250,2970,0.2368,767,200],["225S/M",380,2960,0.2861,856,225],["250S/M",460,2965,0.3736,965,250],["280S/M",680,2979,0.9386,1071,280],["280S/M",710,2976,1.12,1071,280],["315S/M",900,2975,1.66,1244,315],["315S/M",950,2980,1.96,1244,315],["315S/M",1050,2979,2.18,1244,315],["315S/M",1080,2980,2.24,1244,315],["315S/M",1110,2978,2.46,1244,315],["315L",1200,2977,2.68,1355,315],["315L",1320,2981,3.13,1355,315],["315L",1350,2980,3.57,1355,315],["315L",1370,2975,3.57,1355,315],["315L",1550,2980,4.17,1355,315],["355M/L",1950,2983,6.01,1412,355],["90S",20,2900,0.0015,305,90],["80",15,2835,0.0009,277,80],["90S",21,2880,0.0018,305,90],["L90S",21.5,2885,0.002,334.5,90],["100L",31,2910,0.0059,376,100],["90L",24.5,2870,0.0026,329,90],["L100L",31,2910,0.0059,414,100],["L100L",35,2915,0.0064,414,100],["132S",61,2945,0.018,452,132],["132M",62,2940,0.018,489,132],["132M",70,2925,0.0234,489,132],["132M",84,2925,0.0303,489,132],["160L",115,2955,0.0482,642,160],["160L",120,2950,0.0551,642,160],["180M",170,2960,0.0973,664,180],["180L",170,2960,0.0968,702,180],["250S/M",500,2965,0.5132,965,250],["280S/M",790,2976,1.33,1071,280],["355M/L",1300,2985,3.56,1412,355],["355M/L",1600,2985,4.18,1412,355],["355M/L",1750,2984,4.93,1412,355],["355M/L",1750,2985,4.93,1412,355],["355M/L",1800,2985,5.17,1412,355],["63",5.2,1425,0.0004,216,63],["63",7.2,1380,0.0006,216,63],["71",8,1410,0.0009,250,71],["71",9.5,1385,0.0008,250,71],["80",12.5,1425,0.0027,277,80],["80",14.5,1435,0.0032,277,80],["90S",19.5,1445,0.0055,305,90],["90L",23,1450,0.0066,329,90],["100L",31.5,1435,0.009,376,100],["L100L",37.5,1440,0.012,414,100],["112M",44,1450,0.018,394,112],["L132S",71,1470,0.0642,476,132],["132M",74,1460,0.0563,489,132],["132M/L",82,1465,0.0698,515,132],["160M",113,1479,0.1191,598,160],["160L",140,1470,0.1534,642,160],["180M",191,1470,0.174,664,180],["180L",208,1475,0.2097,702,180],["200L",228,1480,0.3202,767,200],["225S/M",365,1480,0.5177,856,225],["225S/M",400,1480,0.6733,856,225],["250S/M",500,1482,1.05,965,250],["280S/M",630,1485,2.09,1071,280],["280S/M",700,1485,2.17,1071,280],["315S/M",950,1489,2.89,1244,315],["315S/M",1010,1490,3.79,1244,315],["315S/M",953,1490,4.22,1244,315],["315S/M",1030,1490,3.77,1244,315],["315S/M",1080,1489,3.99,1244,315],["315S/M",1150,1490,4.42,1244,315],["355M/L",1495,1491,7.01,1412,355],["355M/L",1510,1492,7.34,1412,355],["355M/L",1550,1490,7.7,1412,355],["355M/L",1550,1490,8.59,1412,355],["355M/L",1600,1490,9.66,1412,355],["355M/L",1750,1491,9.47,1412,355],["355M/L",1878,1490,11.6,1412,355],["90S",18.5,1455,0.0049,305,90],["90L",19.5,1445,0.0055,329,90],["L90S",19.5,1445,0.0055,334.5,90],["100L",30,1440,0.0082,376,100],["L90L",23,1450,0.0066,360,90],["112M",41,1455,0.0143,394,112],["112M",43,1450,0.0169,394,112],["L112M",44,1450,0.018,423,112],["132M",66,1465,0.0491,489,132],["132S",66,1465,0.0491,452,132],["160M",109,1477,0.1118,598,160],["160L",113,1479,0.1191,642,160],["180M",155,1475,0.157,664,180],["180L",188,1475,0.174,702,180],["L180M",188,1475,0.174,706,180],["200L",284,1478,0.3994,767,200],["250S/M",530,1480,1.22,965,250],["280S/M",800,1485,3.25,1071,280],["315L",1100,1490,3.99,1355,315],["315L",1200,1491,4.42,1355,315],["315L",1300,1488,4.75,1355,315],["315S/M",1250,1488,4.64,1244,315],["315L",1340,1490,5.3,1355,315],["315L",1430,1488,5.75,1355,315],["315L",1430,1490,6.41,1355,315],["63",7.7,925,0.0007,216,63],["71",11.5,900,0.0009,250,71],["80",12,955,0.0029,277,80],["80",12.5,925,0.0025,277,80],["L80",15.5,945,0.0037,301,80],["L90S",22,950,0.006,334.5,90],["100L",28.5,965,0.011,376,100],["100L",32,955,0.0143,376,100],["112M",46,960,0.0257,394,112],["132S",65,970,0.0416,452,132],["132M",70,965,0.0492,489,132],["132M/L",78,970,0.0755,515,132],["160M",118,975,0.1404,598,160],["160L",135,975,0.1756,642,160],["160L",140,978,0.1931,642,160],["180L",185,977,0.297,702,180],["200L",215,980,0.351,767,200],["200L",225,980,0.4212,767,200],["225S/M",380,985,0.8194,856,225],["250S/M",430,985,1.24,965,250],["280S/M",640,988,2.35,1071,280],["280S/M",665,988,2.69,1071,280],["315S/M",920,989,4.35,1244,315],["315S/M",990,991,5.42,1244,315],["315S/M",1040,990,6.15,1244,315],["315S/M",1100,990,7.23,1244,315],["315L",1200,990,7.96,1355,315],["315L",1230,990,6.87,1355,315],["355M/L",1550,994,9.26,1412,355],["355M/L",1620,993,10.4,1412,355],["355M/L",1710,994,12.0,1412,355],["355M/L",1830,993,13.9,1412,355],["355M/L",1830,993,13.9,1412,355],["355M/L",1970,994,15.0,1412,355],["90S",19,960,0.0055,305,90],["L90S",19,960,0.0055,334.5,90],["90L",22,950,0.006,329,90],["L90L",22,950,0.006,360,90],["112M",39,965,0.022,394,112],["112M",42,965,0.0202,394,112],["132S",63,975,0.0492,452,132],["132M",65,970,0.0416,489,132],["160M",112,977,0.1229,598,160],["250S/M",490,985,1.43,965,250],["280S/M",725,990,4.48,1071,280],["315S/M",1180,990,7.96,1244,315],["355M/L",1500,993,8.8,1412,355]];
+
+      /* -----------------------------------------------------------------------
+         2. CONSTANTES DEL MODELO (IDÉNTICAS A dva_parametros.m)
+         ----------------------------------------------------------------------- */
+      const P = {
+        E: 200e9,
+        rho: 7850,
+        mu: 0.05,
+        f_eq: 33 / 140,
+        G: 6.3e-3,
+        factor_rotor: 0.70,
+        Ld_min: 10,
+        Mm_min: 2.3,
+        XL_max: 0.05,
+        d_txt: ['1/4"','3/8"','1/2"','5/8"','3/4"','7/8"','1"','1 1/8"','1 1/4"','1 3/8"','1 1/2"','1 5/8"','1 3/4"','2"','2 1/4"','2 1/2"','2 3/4"','3"','3 1/2"','4"','4 1/2"','5"','6"'],
+        d_in: [0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.375, 1.5, 1.625, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.5, 4, 4.5, 5, 6]
+      };
+
+      /* -----------------------------------------------------------------------
+         3. MOTOR DE CÁLCULO (IDÉNTICO A dva_calcular.m)
+         ----------------------------------------------------------------------- */
+      function computeMotor(raw, idx) {
+        const [carcasa, m1, N, J, Lc_mm, H_mm] = raw;
+        const fe = N / 60;
+        const w = 2 * Math.PI * fe;
+        const m2 = P.mu * m1;
+        const k2 = m2 * w * w;
+        const Lcarc = Lc_mm / 1000;
+
+        const r_rotor = P.factor_rotor * H_mm / 1000;
+        const m_rotor = (2 * J) / (r_rotor * r_rotor);
+        const F0 = m_rotor * P.G * w;
+        const X2 = F0 / k2;
+
+        const a = 1 + P.mu / 2;
+        const W1 = w * Math.sqrt(a - Math.sqrt(a * a - 1));
+        const W2 = w * Math.sqrt(a + Math.sqrt(a * a - 1));
+        const N1 = W1 * 60 / (2 * Math.PI);
+        const N2 = W2 * 60 / (2 * Math.PI);
+
+        const categoria = m1 < 100 ? 'Ligero' : (m1 < 1000 ? 'Medio' : 'Pesado');
+        const poles = N < 1100 ? '6P' : (N < 1700 ? '4P' : '2P');
+
+        const barrido = [];
+        const validIdxs = [];
+
+        for (let i = 0; i < P.d_in.length; i++) {
+          const d = P.d_in[i] * 0.0254;
+          const I = Math.PI * Math.pow(d, 4) / 64;
+          const L = Math.cbrt((3 * P.E * I) / k2);
+          const mo = P.rho * (Math.PI * d * d / 4) * L;
+          const Mo = m2 - P.f_eq * mo;
+          const Ld = L / d;
+          const Mm = Mo / mo;
+          const XL = X2 / L;
+
+          const c_esb = Ld >= P.Ld_min;
+          const c_masa = Mo > 0 && Mm > P.Mm_min;
+          const c_carc = L <= Lcarc;
+          const c_defl = XL < P.XL_max;
+          const valida = c_esb && c_masa && c_carc && c_defl;
+
+          const motivos = [];
+          if (!c_esb) motivos.push('L/d<10');
+          if (!c_masa) motivos.push('Mo/mo<=2.3');
+          if (!c_carc) motivos.push('L>Lcarcasa');
+          if (!c_defl) motivos.push('X2/L>=0.05');
+
+          if (valida) validIdxs.push(i);
+
+          barrido.push({
+            i,
+            d_txt: P.d_txt[i],
+            d_mm: d * 1000,
+            d,
+            L,
+            L_mm: L * 1000,
+            L_pct: (L / Lcarc) * 100,
+            mo,
+            Mo,
+            Ld,
+            Mm,
+            XL,
+            c_esb,
+            c_masa,
+            c_carc,
+            c_defl,
+            valida,
+            dictamen: valida ? 'Válida' : 'Descartada',
+            motivo: motivos.join(', ')
+          });
+        }
+
+        let dva1 = null;
+        let dva2 = null;
+        let nextRejected = null;
+
+        if (validIdxs.length >= 1) {
+          dva1 = barrido[validIdxs[0]];
+          dva1.dictamen = 'Opción 01 · Compacta';
+          if (validIdxs.length >= 2) {
+            dva2 = barrido[validIdxs[1]];
+            dva2.dictamen = 'Opción 02 · Robusta';
+          } else if (validIdxs[0] + 1 < barrido.length) {
+            nextRejected = barrido[validIdxs[0] + 1];
+          }
+        }
+
+        const nOp = dva2 ? 2 : (dva1 ? 1 : 0);
+
+        // Diagnóstico si nOp === 0
+        let diag = null;
+        if (nOp === 0) {
+          let best = barrido[0];
+          let bestScore = -1;
+          for (const r of barrido) {
+            const sc = (r.c_esb ? 1 : 0) + (r.c_masa ? 1 : 0) + (r.c_carc ? 1 : 0) + (r.c_defl ? 1 : 0);
+            if (sc > bestScore || (sc === bestScore && r.Mo > 0 && best.Mo <= 0)) {
+              bestScore = sc;
+              best = r;
+            }
+          }
+          const reason = poles === '2P' && m1 >= 300
+            ? `La combinación de masa elevada (${m1} kg) y alta velocidad (${N} RPM, ω = ${w.toFixed(1)} rad/s) exige una rigidez k₂ = ${(k2 / 1000).toFixed(0)} kN/m muy alta. Los diámetros delgados producen vigas demasiado cortas (L/d < 10) y, al engrosar la barra para ganar longitud, la masa propia m₀ crece y rompe el criterio de masa concentrada (M₀/m₀ ≤ 2.3).`
+            : `Para esta rigidez k₂ = ${(k2 / 1000).toFixed(2)} kN/m y carcasa de ${Lc_mm} mm, ninguna de las 23 barras comerciales ASTM A36 logra satisfacer simultáneamente L/d ≥ 10, M₀/m₀ > 2.3, L ≤ L_carcasa y |X₂|/L < 0.05.`;
+
+          diag = { reason, best };
+        }
+
+        return {
+          id: idx + 1,
+          carcasa,
+          m1,
+          N,
+          J,
+          Lc_mm,
+          H_mm,
+          fe,
+          w,
+          m2,
+          k2,
+          Lcarc,
+          m_rotor,
+          F0,
+          X2,
+          X2_mm: X2 * 1000,
+          N1,
+          N2,
+          categoria,
+          poles,
+          nOp,
+          ok: nOp >= 1,
+          dva1,
+          dva2,
+          nextRejected,
+          barrido,
+          diag
+        };
+      }
+
+      const MOTORS = RAW_MOTORS.map(computeMotor);
+
+      /* -----------------------------------------------------------------------
+         4. CALIBRACIÓN POR TRAMOS DEL SLIDER DE PESO (3 ZONAS IGUALES)
+            0..1000    -> 5..100 kg   (Ligero)
+            1000..2000 -> 100..1000 kg (Medio)
+            2000..3000 -> 1000..1970 kg (Pesado)
+         ----------------------------------------------------------------------- */
+      function posToWeight(pos) {
+        const p = Math.max(0, Math.min(3000, Number(pos)));
+        if (p <= 1000) return Math.round(5 + (p / 1000) * 95);
+        if (p <= 2000) return Math.round(100 + ((p - 1000) / 1000) * 900);
+        return Math.round(1000 + ((p - 2000) / 1000) * 970);
+      }
+
+      function weightToPos(kg) {
+        const w = Math.max(5, Math.min(1970, Number(kg)));
+        if (w <= 100) return Math.round(((w - 5) / 95) * 1000);
+        if (w <= 1000) return Math.round(1000 + ((w - 100) / 900) * 1000);
+        return Math.round(2000 + ((w - 1000) / 970) * 1000);
+      }
+
+      const WEIGHT_PRESETS = {
+        ALL: [5, 1970],
+        LIGERO: [5, 99],
+        MEDIO: [100, 999],
+        PESADO: [1000, 1970]
+      };
+
+      /* -----------------------------------------------------------------------
+         5. ESTADO GLOBAL
+         ----------------------------------------------------------------------- */
+      const state = {
+        minW: 5,
+        maxW: 1970,
+        minL: 216,
+        maxL: 1412,
+        speed: 'ALL',       // 'ALL' | '6P' | '4P' | '2P'
+        search: '',
+        showNoSol: false,
+        sort: 'weight-asc',
+        selectedId: MOTORS[MOTORS.length - 1].id, // Pre-selecciona 355M/L · 1500 kg · 993 RPM
+        activeOpt: 1,       // 1 o 2
+        simMode: 'with',    // 'with' (Con DVA, X1 = 0) | 'without' (Sin DVA, vibrando)
+        animating: false,
+        sweepOpen: false
+      };
+
+      let filtered = [];
+      let rafId = null;
+      let animT0 = 0;
+
+      /* -----------------------------------------------------------------------
+         6. REFERENCIAS DOM
+         ----------------------------------------------------------------------- */
+      const el = {
+        wMinSlider: document.getElementById('weight-min-slider'),
+        wMaxSlider: document.getElementById('weight-max-slider'),
+        wMinInput: document.getElementById('weight-min-input'),
+        wMaxInput: document.getElementById('weight-max-input'),
+        wFill: document.getElementById('weight-fill'),
+        wReadout: document.getElementById('weight-readout'),
+        wFreeBadge: document.getElementById('weight-free-badge'),
+        wHisto: document.getElementById('weight-histo'),
+        presetBtns: document.querySelectorAll('.preset-btn'),
+
+        lMinSlider: document.getElementById('length-min-slider'),
+        lMaxSlider: document.getElementById('length-max-slider'),
+        lMinInput: document.getElementById('length-min-input'),
+        lMaxInput: document.getElementById('length-max-input'),
+        lFill: document.getElementById('length-fill'),
+        lReadout: document.getElementById('length-readout'),
+        lHisto: document.getElementById('length-histo'),
+
+        speedBtns: document.querySelectorAll('.speed-btn'),
+        cntALL: document.getElementById('cnt-speed-ALL'),
+        cnt6P: document.getElementById('cnt-speed-6P'),
+        cnt4P: document.getElementById('cnt-speed-4P'),
+        cnt2P: document.getElementById('cnt-speed-2P'),
+
+        search: document.getElementById('search-frame'),
+        toggleNoSol: document.getElementById('toggle-nosol'),
+        toggleNoSolWrap: document.getElementById('toggle-nosol-wrap'),
+        liveReadout: document.getElementById('live-readout'),
+        sortSelect: document.getElementById('sort-select'),
+        btnReset: document.getElementById('btn-reset'),
+        btnExport: document.getElementById('btn-export-csv'),
+
+        indexCount: document.getElementById('index-count-badge'),
+        tbody: document.getElementById('motor-tbody'),
+        dossier: document.getElementById('dossier-panel'),
+
+        modal: document.getElementById('model-modal'),
+        btnOpenModal: document.getElementById('btn-open-modal'),
+        btnCloseModal: document.getElementById('btn-close-modal'),
+        btnPrintTop: document.getElementById('btn-print-top')
+      };
+
+      const f1 = (n) => Number(n).toFixed(1);
+      const f2 = (n) => Number(n).toFixed(2);
+      const f3 = (n) => Number(n).toFixed(3);
+      const fExp = (n) => Number(n).toExponential(2);
+
+      /* -----------------------------------------------------------------------
+         7. HISTOGRAMAS EN VIVO (SVG)
+         ----------------------------------------------------------------------- */
+      function renderWeightHistogram() {
+        const bins = 30;
+        const counts = new Array(bins).fill(0);
+        const pool = state.showNoSol ? MOTORS : MOTORS.filter(m => m.ok);
+
+        for (const m of pool) {
+          const pos = weightToPos(m.m1);
+          const b = Math.min(bins - 1, Math.floor((pos / 3000) * bins));
+          counts[b]++;
+        }
+        const maxC = Math.max(1, ...counts);
+        const pMin = weightToPos(state.minW);
+        const pMax = weightToPos(state.maxW);
+
+        const barW = 300 / bins;
+        let svg = '';
+        for (let i = 0; i < bins; i++) {
+          const bStart = (i / bins) * 3000;
+          const bEnd = ((i + 1) / bins) * 3000;
+          const active = bEnd >= pMin && bStart <= pMax;
+          const h = counts[i] === 0 ? 1.5 : Math.max(3, (counts[i] / maxC) * 33);
+          const fill = active ? '#C84316' : '#D4CEC2';
+          const opacity = active ? '0.85' : '0.65';
+          svg += `<rect x="${(i * barW + 1).toFixed(1)}" y="${(36 - h).toFixed(1)}" width="${(barW - 2).toFixed(1)}" height="${h.toFixed(1)}" fill="${fill}" opacity="${opacity}" />`;
+        }
+        // Líneas divisorias de zona (100 kg y 1000 kg)
+        svg += `<line x1="100" y1="0" x2="100" y2="36" stroke="#B8B0A0" stroke-width="0.7" stroke-dasharray="2 2" />`;
+        svg += `<line x1="200" y1="0" x2="200" y2="36" stroke="#B8B0A0" stroke-width="0.7" stroke-dasharray="2 2" />`;
+        el.wHisto.innerHTML = svg;
+      }
+
+      function renderLengthHistogram() {
+        const bins = 24;
+        const counts = new Array(bins).fill(0);
+        const pool = state.showNoSol ? MOTORS : MOTORS.filter(m => m.ok);
+
+        for (const m of pool) {
+          const norm = (m.Lc_mm - 216) / (1412 - 216);
+          const b = Math.min(bins - 1, Math.max(0, Math.floor(norm * bins)));
+          counts[b]++;
+        }
+        const maxC = Math.max(1, ...counts);
+        const barW = 240 / bins;
+        let svg = '';
+        for (let i = 0; i < bins; i++) {
+          const lStart = 216 + (i / bins) * (1412 - 216);
+          const lEnd = 216 + ((i + 1) / bins) * (1412 - 216);
+          const active = lEnd >= state.minL && lStart <= state.maxL;
+          const h = counts[i] === 0 ? 1.5 : Math.max(3, (counts[i] / maxC) * 33);
+          const fill = active ? '#0E5A6D' : '#D4CEC2';
+          const opacity = active ? '0.85' : '0.65';
+          svg += `<rect x="${(i * barW + 1).toFixed(1)}" y="${(36 - h).toFixed(1)}" width="${(barW - 2).toFixed(1)}" height="${h.toFixed(1)}" fill="${fill}" opacity="${opacity}" />`;
+        }
+        el.lHisto.innerHTML = svg;
+      }
+
+      /* -----------------------------------------------------------------------
+         8. SINCRONIZACIÓN DE CONTROLES
+         ----------------------------------------------------------------------- */
+      function syncWeightControls() {
+        const pMin = weightToPos(state.minW);
+        const pMax = weightToPos(state.maxW);
+        el.wMinSlider.value = pMin;
+        el.wMaxSlider.value = pMax;
+        el.wMinInput.value = state.minW;
+        el.wMaxInput.value = state.maxW;
+        el.wFill.style.left = `${(pMin / 3000) * 100}%`;
+        el.wFill.style.width = `${Math.max(0, ((pMax - pMin) / 3000) * 100)}%`;
+        el.wReadout.textContent = `${state.minW} – ${state.maxW} kg`;
+
+        // Sincronizar con presets IEC
+        let matchedPreset = null;
+        for (const [key, [lo, hi]] of Object.entries(WEIGHT_PRESETS)) {
+          if (state.minW === lo && state.maxW === hi) {
+            matchedPreset = key;
+            break;
+          }
+        }
+        el.presetBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.preset === matchedPreset);
+        });
+        el.wFreeBadge.style.display = matchedPreset ? 'none' : 'inline-block';
+        renderWeightHistogram();
+      }
+
+      function syncLengthControls() {
+        const leftPct = ((state.minL - 216) / (1412 - 216)) * 100;
+        const rightPct = ((state.maxL - 216) / (1412 - 216)) * 100;
+        el.lMinSlider.value = state.minL;
+        el.lMaxSlider.value = state.maxL;
+        el.lMinInput.value = state.minL;
+        el.lMaxInput.value = state.maxL;
+        el.lFill.style.left = `${leftPct}%`;
+        el.lFill.style.width = `${Math.max(0, rightPct - leftPct)}%`;
+        el.lReadout.textContent = `${state.minL} – ${state.maxL} mm`;
+        renderLengthHistogram();
+      }
+
+      function syncSpeedButtons(baseFilteredWithoutSpeed) {
+        const cAll = baseFilteredWithoutSpeed.length;
+        const c6 = baseFilteredWithoutSpeed.filter(m => m.poles === '6P').length;
+        const c4 = baseFilteredWithoutSpeed.filter(m => m.poles === '4P').length;
+        const c2 = baseFilteredWithoutSpeed.filter(m => m.poles === '2P').length;
+
+        el.cntALL.textContent = cAll;
+        el.cnt6P.textContent = c6;
+        el.cnt4P.textContent = c4;
+        el.cnt2P.textContent = c2;
+
+        el.speedBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.speed === state.speed);
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         9. FILTRADO Y ORDENAMIENTO
+         ----------------------------------------------------------------------- */
+      function applyFilters() {
+        const q = state.search.trim().toLowerCase();
+
+        // Primero filtrar por Peso + Largo + Búsqueda + NoSol para conteos exactos por velocidad
+        const baseMatches = MOTORS.filter(m => {
+          if (!state.showNoSol && !m.ok) return false;
+          if (m.m1 < state.minW || m.m1 > state.maxW) return false;
+          if (m.Lc_mm < state.minL || m.Lc_mm > state.maxL) return false;
+          if (q && !m.carcasa.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        syncSpeedButtons(baseMatches);
+
+        filtered = state.speed === 'ALL'
+          ? baseMatches.slice()
+          : baseMatches.filter(m => m.poles === state.speed);
+
+        filtered.sort((a, b) => {
+          switch (state.sort) {
+            case 'weight-asc':  return a.m1 - b.m1 || a.N - b.N;
+            case 'weight-desc': return b.m1 - a.m1 || a.N - b.N;
+            case 'length-asc':  return a.Lc_mm - b.Lc_mm || a.m1 - b.m1;
+            case 'rpm-asc':     return a.N - b.N || a.m1 - b.m1;
+            case 'frame-asc':   return a.carcasa.localeCompare(b.carcasa, 'es', { numeric: true }) || a.m1 - b.m1;
+            default:            return a.id - b.id;
+          }
+        });
+
+        if (!filtered.some(m => m.id === state.selectedId)) {
+          state.selectedId = filtered.length > 0 ? filtered[0].id : null;
+          state.activeOpt = 1;
+        }
+
+        renderReadout();
+        renderIndexTable();
+        renderDossier();
+      }
+
+      function renderReadout() {
+        const totalPool = state.showNoSol ? MOTORS.length : MOTORS.filter(m => m.ok).length;
+        const n2 = filtered.filter(m => m.nOp === 2).length;
+        const n1 = filtered.filter(m => m.nOp === 1).length;
+        const n0 = filtered.filter(m => m.nOp === 0).length;
+
+        el.indexCount.textContent = `${filtered.length} REG.`;
+        el.liveReadout.innerHTML =
+          `Mostrando <strong>${filtered.length}</strong> de ${totalPool} motores · ` +
+          `<strong>${n2}</strong> con 2 op. · <strong>${n1}</strong> con 1 op.` +
+          (state.showNoSol ? ` · <strong style="color:var(--status-err);">${n0}</strong> sin sol.` : '');
+      }
+
+      /* -----------------------------------------------------------------------
+         10. TABLA DE ÍNDICE IZQUIERDA (MASTER)
+         ----------------------------------------------------------------------- */
+      function renderIndexTable() {
+        if (filtered.length === 0) {
+          el.tbody.innerHTML = `
+            <tr>
+              <td colspan="5" style="padding:28px 16px;text-align:center;color:var(--ink-muted);">
+                Ningún motor cumple esta combinación.<br/>
+                <button type="button" id="inline-reset" class="btn btn-outline" style="margin-top:10px;">Restablecer filtros</button>
+              </td>
+            </tr>
+          `;
+          const btn = document.getElementById('inline-reset');
+          if (btn) btn.addEventListener('click', resetAll);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        for (const m of filtered) {
+          const tr = document.createElement('tr');
+          if (m.id === state.selectedId) tr.className = 'selected';
+
+          const badge = m.nOp === 2
+            ? '<span class="dva-dot op2">2 OP</span>'
+            : (m.nOp === 1 ? '<span class="dva-dot op1">1 OP</span>' : '<span class="dva-dot op0">N/A</span>');
+
+          tr.innerHTML = `
+            <td><strong>${m.carcasa}</strong></td>
+            <td class="r">${m.m1} <span class="muted-cell">kg</span></td>
+            <td class="r">${m.Lc_mm} <span class="muted-cell">mm</span></td>
+            <td class="r">${m.N}</td>
+            <td class="r">${badge}</td>
+          `;
+
+          tr.addEventListener('click', () => {
+            if (state.selectedId !== m.id) {
+              state.selectedId = m.id;
+              state.activeOpt = 1;
+              renderIndexTable();
+              renderDossier();
+            }
+          });
+          frag.appendChild(tr);
+        }
+        el.tbody.innerHTML = '';
+        el.tbody.appendChild(frag);
+      }
+
+      /* -----------------------------------------------------------------------
+         11. HOJA DE ESPECIFICACIÓN TÉCNICA (DETAIL)
+         ----------------------------------------------------------------------- */
+      function renderDossier() {
+        stopAnim();
+        const m = MOTORS.find(x => x.id === state.selectedId);
+        if (!m) {
+          el.dossier.innerHTML = `
+            <div class="sheet-card" style="padding:40px;text-align:center;color:var(--ink-muted);">
+              Selecciona un motor del índice izquierdo para visualizar su hoja técnica y diseño DVA.
+            </div>
+          `;
+          return;
+        }
+
+        if (state.activeOpt === 2 && !m.dva2) state.activeOpt = 1;
+        const activeDva = m.ok ? (state.activeOpt === 2 ? m.dva2 : m.dva1) : null;
+
+        // Sección de opciones DVA o diagnóstico
+        let dvaBlockHtml = '';
+        if (m.ok) {
+          const c1 = renderDvaCardHtml(m.dva1, 1, state.activeOpt === 1);
+          const c2 = m.dva2
+            ? renderDvaCardHtml(m.dva2, 2, state.activeOpt === 2)
+            : `
+              <div class="dva-note-card">
+                <div class="micro-label">Opción 02 · No disponible</div>
+                <p style="font-size:12.5px;color:var(--ink-muted);">
+                  La barra de <strong class="mono" style="color:var(--ink-primary);">${m.dva1.d_txt}</strong> es el único diámetro comercial ASTM A36 que cumple simultáneamente los 4 criterios.
+                  ${m.nextRejected ? `El siguiente diámetro comercial (<span class="mono">${m.nextRejected.d_txt}</span>) se descarta por: <strong class="mono" style="color:var(--status-err);">${m.nextRejected.motivo}</strong>.` : ''}
+                </p>
+              </div>
+            `;
+
+          dvaBlockHtml = `
+            <div class="sheet-card">
+              <div class="section-bar">
+                <span class="micro-label"><span class="num">A /</span> Opciones de Absorbedor Dinámico (ASTM A36)</span>
+                ${m.dva2 ? '<span class="mono no-print" style="font-size:10.5px;color:var(--ink-muted);">Clic en una opción para actualizar el plano CAD</span>' : ''}
+              </div>
+              <div class="dva-compare-grid">${c1}${c2}</div>
+            </div>
+          `;
+        } else {
+          dvaBlockHtml = `
+            <div class="sheet-card">
+              <div class="diag-box">
+                <div class="diag-title">Diagnóstico Físico de Inviabilidad Comercial</div>
+                <p style="font-size:13px;color:var(--ink-primary);line-height:1.5;">${m.diag.reason}</p>
+                <div class="diag-grid">
+                  <div class="diag-subcard">
+                    <div class="micro-label" style="margin-bottom:4px;">Diámetro más cercano al cumplimiento</div>
+                    <div><strong>Barra ${m.diag.best.d_txt}</strong> (${f1(m.diag.best.d_mm)} mm) · L = ${f1(m.diag.best.L_mm)} mm</div>
+                    <div>L/d = ${f2(m.diag.best.Ld)} · M<sub>o</sub>/m<sub>o</sub> = ${f2(m.diag.best.Mm)} · M<sub>o</sub> = ${f2(m.diag.best.Mo)} kg</div>
+                    <div style="color:var(--status-err);font-weight:700;margin-top:3px;">Criterio incumplido: ${m.diag.best.motivo}</div>
+                  </div>
+                  <div class="diag-subcard">
+                    <div class="micro-label" style="margin-bottom:4px;">Recomendación de ingeniería</div>
+                    <div style="color:var(--ink-muted);font-family:var(--font-sans);font-size:12px;">
+                      Para este régimen (${m.N} RPM, k₂ = ${(m.k2 / 1000).toFixed(0)} kN/m) se requiere una geometría no cilíndrica (lámina/viga rectangular o doble viga en paralelo) o un DVA con amortiguamiento.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // Filas de la tabla de 23 barras
+        const sweepRows = m.barrido.map(r => {
+          let cls = '';
+          if (m.dva1 && r.i === m.dva1.i) cls = 'row-op1';
+          else if (m.dva2 && r.i === m.dva2.i) cls = 'row-op2';
+          return `
+            <tr class="${cls}">
+              <td><strong>${r.d_txt}</strong> <span style="color:var(--ink-light);">(${f1(r.d_mm)})</span></td>
+              <td>${f1(r.L_mm)}</td>
+              <td>${f3(r.mo)}</td>
+              <td class="${r.Mo <= 0 ? 'fail-val' : ''}">${f3(r.Mo)}</td>
+              <td class="${!r.c_esb ? 'fail-val' : ''}">${f2(r.Ld)}</td>
+              <td class="${!r.c_masa ? 'fail-val' : ''}">${f2(r.Mm)}</td>
+              <td class="${!r.c_defl ? 'fail-val' : ''}">${fExp(r.XL)}</td>
+              <td>${r.dictamen}</td>
+              <td style="color:var(--status-err);">${r.motivo || '—'}</td>
+            </tr>
+          `;
+        }).join('');
+
+        el.dossier.innerHTML = `
+          <!-- 1. IDENTIDAD DEL MOTOR Y FRANJA DE PARÁMETROS -->
+          <div class="sheet-card">
+            <div class="sheet-header">
+              <div>
+                <div class="micro-label">Hoja de Especificación Técnica · Reg. #${String(m.id).padStart(3, '0')}</div>
+                <h2 class="motor-designation">WEG W22 · Carcasa ${m.carcasa}</h2>
+                <div class="motor-meta-row">
+                  <span class="tag-chip">IEC H = ${m.H_mm} mm</span>
+                  <span class="tag-chip teal">${m.categoria}</span>
+                  <span class="tag-chip">${m.poles} · 50 Hz</span>
+                  ${m.ok
+                    ? `<span class="tag-chip" style="border-color:var(--status-valid);color:var(--status-valid);background:var(--status-valid-bg);">${m.nOp === 2 ? '2 opciones DVA válidas' : '1 opción DVA válida'}</span>`
+                    : `<span class="tag-chip vermilion">Sin solución comercial</span>`
+                  }
+                </div>
+              </div>
+              <div class="safe-band-box">
+                <div class="lbl">Banda Segura de Operación (N₁ – N₂)</div>
+                <div class="val">${Math.round(m.N1)} – ${Math.round(m.N2)} RPM</div>
+                <div class="mono" style="font-size:10px;color:var(--ink-muted);">Nominal: ${m.N} RPM (μ = 0.05)</div>
+              </div>
+            </div>
+
+            <div class="spec-strip">
+              <div class="spec-cell">
+                <div class="k">Masa m₁</div>
+                <div class="v">${f1(m.m1)} kg</div>
+                <div class="s">Motor principal</div>
+              </div>
+              <div class="spec-cell">
+                <div class="k">Velocidad N</div>
+                <div class="v">${m.N} RPM</div>
+                <div class="s">${m.poles} · 50 Hz</div>
+              </div>
+              <div class="spec-cell">
+                <div class="k">Largo carcasa L</div>
+                <div class="v">${m.Lc_mm} mm</div>
+                <div class="s">Cota L catálogo</div>
+              </div>
+              <div class="spec-cell">
+                <div class="k">Inercia rotor J</div>
+                <div class="v">${m.J}</div>
+                <div class="s">kg·m²</div>
+              </div>
+              <div class="spec-cell">
+                <div class="k">Excitación 1X</div>
+                <div class="v">${f2(m.fe)} Hz</div>
+                <div class="s">ω = ${f1(m.w)} rad/s</div>
+              </div>
+            </div>
+
+            <div class="spec-strip row2">
+              <div class="spec-cell">
+                <div class="k">Masa equiv. m₂</div>
+                <div class="v" style="color:var(--accent-teal);">${f2(m.m2)} kg</div>
+                <div class="s">5% de m₁</div>
+              </div>
+              <div class="spec-cell">
+                <div class="k">Rigidez sintonía k₂</div>
+                <div class="v" style="color:var(--accent-teal);">${m.k2 >= 1e6 ? f2(m.k2 / 1e6) + ' MN/m' : f1(m.k2 / 1000) + ' kN/m'}</div>
+                <div class="s">${Math.round(m.k2).toLocaleString('en-US')} N/m</div>
+              </div>
+              <div class="spec-cell">
+                <div class="k">Fuerza desb. F₀ (G6.3)</div>
+                <div class="v">${f2(m.F0)} N</div>
+                <div class="s">m<sub>rotor</sub> = ${f1(m.m_rotor)} kg</div>
+              </div>
+              <div class="spec-cell">
+                <div class="k">Deflexión |X₂|</div>
+                <div class="v">${f3(m.X2_mm)} mm</div>
+                <div class="s">En antirresonancia</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. COMPARATIVA DE DVAs -->
+          ${dvaBlockHtml}
+
+          <!-- 3. PLANO CAD OSCURO + GRÁFICA FRF -->
+          <div class="viz-grid">
+            <div class="cad-panel">
+              <div class="cad-bar">
+                <span class="cad-title">B / Plano CAD Acotado · ${activeDva ? 'Opción 0' + state.activeOpt : 'Sin barra válida'}</span>
+                <div class="cad-controls no-print">
+                  ${activeDva ? `
+                    <div class="seg-group dark" role="group" aria-label="Modo de simulación CAD">
+                      <button type="button" class="seg-btn sim-mode-btn ${state.simMode === 'with' ? 'active' : ''}" data-sim="with">Con DVA (X₁ = 0)</button>
+                      <button type="button" class="seg-btn sim-mode-btn ${state.simMode === 'without' ? 'active warn-mode' : ''}" data-sim="without">Sin DVA (vibrando)</button>
+                    </div>
+                  ` : ''}
+                  <button id="btn-sim-cad" type="button" class="cad-btn ${state.animating ? 'running' : ''}">
+                    <span>${state.animating ? '⏸ Pausar' : '▶ Simular'}</span>
+                  </button>
+                </div>
+              </div>
+              <div class="cad-stage">
+                <svg id="cad-svg" viewBox="0 0 560 285" style="width:100%;height:auto;max-height:275px;" role="img" aria-label="Plano CAD del motor eléctrico WEG W22 y absorbedor en voladizo"></svg>
+              </div>
+              <div class="cad-footer">
+                <span>ESCALA L / L<sub>carcasa</sub>: <strong style="color:#FAF8F4;">${activeDva ? f1(activeDva.L_pct) + '%' : 'N/A'}</strong></span>
+                <span id="cad-phase-readout">1X · ${f2(m.fe)} Hz · ${!activeDva || state.simMode === 'without' ? 'X₁ >> 0 (Sin DVA)' : 'X₁ = 0 (Antirresonancia)'}</span>
+              </div>
+            </div>
+
+            <div class="frf-panel">
+              <div class="section-bar" style="flex-wrap:wrap;">
+                <span class="micro-label"><span class="num">C /</span> Respuesta en Frecuencia (FRF · ζ = 0)</span>
+                <div style="display:flex;gap:12px;font-family:var(--font-mono);font-size:10px;">
+                  <span style="color:var(--ink-muted);">--- Sin DVA (1GDL)</span>
+                  <span style="color:var(--accent-vermilion);font-weight:700;">— Con DVA (2GDL)</span>
+                </div>
+              </div>
+              <div id="frf-stage" class="frf-stage">
+                <svg id="frf-svg" viewBox="0 0 500 250" style="width:100%;height:auto;display:block;"></svg>
+                <div id="frf-tooltip" class="frf-tooltip"></div>
+              </div>
+              <div id="frf-note" class="frf-note">
+                Modelo analítico sin amortiguamiento (ζ = 0): en N₁, N₂ y N (1GDL) la amplitud teórica tiende a infinito (→ ∞), y en N = ${m.N} RPM se anula por completo (|X₁| = 0).
+              </div>
+              <div class="section-bar" style="border-top:1px solid var(--border-hair);border-bottom:none;font-family:var(--font-mono);font-size:10.5px;">
+                <span>N₁ = <strong>${f1(m.N1)} RPM</strong> · N₂ = <strong>${f1(m.N2)} RPM</strong></span>
+                <span style="color:var(--accent-teal);font-weight:700;">Antirresonancia: ${m.N} RPM</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. MATRIZ DE VERIFICACIÓN (23 BARRAS) -->
+          <div class="sheet-card">
+            <button id="btn-toggle-sweep" type="button" class="accordion-trigger">
+              <div>
+                <span class="micro-label"><span class="num">D /</span> Barrido Completo · 23 Barras Comerciales ASTM A36</span>
+                <div class="mono" style="font-size:11px;color:var(--ink-muted);margin-top:2px;">
+                  Matriz de verificación: L/d ≥ 10 · M<sub>o</sub>/m<sub>o</sub> &gt; 2.3 · L ≤ ${m.Lc_mm} mm · |X₂|/L &lt; 0.05
+                </div>
+              </div>
+              <span id="sweep-arrow" class="mono no-print" style="font-size:11px;font-weight:700;color:var(--accent-vermilion);">
+                ${state.sweepOpen ? 'OCULTAR ▲' : 'VER TABLA ▼'}
+              </span>
+            </button>
+            <div id="sweep-wrap" class="sweep-wrap ${state.sweepOpen ? 'open' : ''}">
+              <table class="sweep-table">
+                <thead>
+                  <tr>
+                    <th>Ø Comercial (mm)</th>
+                    <th>L [mm]</th>
+                    <th>m<sub>o</sub> [kg]</th>
+                    <th>M<sub>o</sub> [kg]</th>
+                    <th>L/d</th>
+                    <th>M<sub>o</sub>/m<sub>o</sub></th>
+                    <th>|X₂|/L</th>
+                    <th>Dictamen</th>
+                    <th>Motivo descarte</th>
+                  </tr>
+                </thead>
+                <tbody>${sweepRows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+        // Eventos para alternar entre DVA Opción 01 y Opción 02
+        document.querySelectorAll('.dva-card[data-opt]').forEach(card => {
+          card.addEventListener('click', () => {
+            const opt = Number(card.dataset.opt);
+            if (opt !== state.activeOpt) {
+              state.activeOpt = opt;
+              renderDossier();
+            }
+          });
+        });
+
+        // Evento para abrir/cerrar el acordeón del barrido de 23 barras
+        const toggleSweep = document.getElementById('btn-toggle-sweep');
+        if (toggleSweep) {
+          toggleSweep.addEventListener('click', () => {
+            state.sweepOpen = !state.sweepOpen;
+            const wrap = document.getElementById('sweep-wrap');
+            const arrow = document.getElementById('sweep-arrow');
+            if (wrap) wrap.classList.toggle('open', state.sweepOpen);
+            if (arrow) arrow.textContent = state.sweepOpen ? 'OCULTAR ▲' : 'VER TABLA ▼';
+          });
+        }
+
+        // Evento de simulación CAD y selector Con DVA / Sin DVA
+        const simBtn = document.getElementById('btn-sim-cad');
+        if (simBtn) {
+          simBtn.addEventListener('click', () => {
+            state.animating = !state.animating;
+            simBtn.classList.toggle('running', state.animating);
+            simBtn.innerHTML = `<span>${state.animating ? '⏸ Pausar' : '▶ Simular'}</span>`;
+            if (state.animating) startAnim(m, activeDva);
+            else {
+              stopAnim();
+              drawCAD(m, activeDva, 0);
+            }
+          });
+        }
+
+        document.querySelectorAll('.sim-mode-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const nextMode = btn.dataset.sim;
+            if (nextMode !== state.simMode) {
+              state.simMode = nextMode;
+              document.querySelectorAll('.sim-mode-btn').forEach(b => {
+                const isAct = b.dataset.sim === state.simMode;
+                b.classList.toggle('active', isAct);
+                b.classList.toggle('warn-mode', isAct && state.simMode === 'without');
+              });
+              const readout = document.getElementById('cad-phase-readout');
+              if (readout) {
+                readout.textContent = `1X · ${f2(m.fe)} Hz · ${state.simMode === 'without' ? 'X₁ >> 0 (Sin DVA)' : 'X₁ = 0 (Antirresonancia)'}`;
+              }
+              if (!state.animating) {
+                state.animating = true;
+                if (simBtn) {
+                  simBtn.classList.add('running');
+                  simBtn.innerHTML = '<span>⏸ Pausar</span>';
+                }
+              }
+              startAnim(m, activeDva);
+            }
+          });
+        });
+
+        drawCAD(m, activeDva, 0);
+        if (state.animating) startAnim(m, activeDva);
+        drawFRF(m);
+      }
+
+      function renderDvaCardHtml(dva, optNum, isActive) {
+        const title = optNum === 1 ? 'Opción 01 · Compacta (Menor L)' : 'Opción 02 · Alternativa Robusta';
+        return `
+          <div class="dva-card ${isActive ? 'active' : ''}" data-opt="${optNum}">
+            <div class="dva-card-top">
+              <span class="dva-opt-title">${title}</span>
+              ${isActive
+                ? '<span class="dva-active-flag">Activa en CAD</span>'
+                : '<span class="mono no-print" style="font-size:10px;color:var(--ink-light);">Seleccionar</span>'}
+            </div>
+            <div class="dva-dims">
+              <div class="dim-box">
+                <div class="dl">Diámetro Ø d</div>
+                <div class="dv" style="color:var(--accent-vermilion);">${dva.d_txt}</div>
+                <div class="ds">${f2(dva.d_mm)} mm</div>
+              </div>
+              <div class="dim-box">
+                <div class="dl">Longitud L</div>
+                <div class="dv">${f1(dva.L_mm)} mm</div>
+                <div class="ds">${f1(dva.L_pct)}% de carcasa</div>
+              </div>
+              <div class="dim-box">
+                <div class="dl">Contrapeso M<sub>o</sub></div>
+                <div class="dv" style="color:var(--accent-teal);">${f2(dva.Mo)} kg</div>
+                <div class="ds">Extremo libre</div>
+              </div>
+              <div class="dim-box">
+                <div class="dl">Masa barra m<sub>o</sub></div>
+                <div class="dv">${f3(dva.mo)} kg</div>
+                <div class="ds">Total: ${f2(dva.Mo + dva.mo)} kg</div>
+              </div>
+            </div>
+            <div class="dva-checks">
+              <span>✓ L/d = <strong>${f2(dva.Ld)}</strong></span>
+              <span>✓ M<sub>o</sub>/m<sub>o</sub> = <strong>${f2(dva.Mm)}</strong></span>
+              <span>✓ X₂/L = <strong>${fExp(dva.XL)}</strong></span>
+            </div>
+          </div>
+        `;
+      }
+
+      /* -----------------------------------------------------------------------
+         12. PLANO CAD OSCURO INTERACTIVO CON MOTOR WEG W22 B3 (SVG)
+         ----------------------------------------------------------------------- */
+      function buildSpringPath(x, yTop, yBot, coils, amp) {
+        const h = yBot - yTop;
+        const lead = 4;
+        const bodyH = Math.max(8, h - lead * 2);
+        const step = bodyH / (coils * 2);
+        let d = `M ${x} ${yTop} L ${x} ${(yTop + lead).toFixed(1)}`;
+        for (let i = 0; i < coils * 2; i++) {
+          const sx = x + (i % 2 === 0 ? -amp : amp);
+          const sy = yTop + lead + (i + 0.5) * step;
+          d += ` L ${sx.toFixed(1)} ${sy.toFixed(1)}`;
+        }
+        d += ` L ${x} ${(yBot - lead).toFixed(1)} L ${x} ${yBot}`;
+        return d;
+      }
+
+      function buildEulerBernoulliPath(x0, y0, len, yTip, samples) {
+        let d = `M ${x0.toFixed(1)} ${y0.toFixed(1)}`;
+        for (let i = 1; i <= samples; i++) {
+          const u = i / samples;
+          // Curva cúbica exacta de Euler-Bernoulli en voladizo: (3u² - u³)/2
+          const y = y0 + yTip * 0.5 * (3 * u * u - u * u * u);
+          const x = x0 + len * u;
+          d += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+        }
+        return d;
+      }
+
+      function drawCAD(m, dva, phase) {
+        const svg = document.getElementById('cad-svg');
+        if (!svg) return;
+
+        // Cuadrícula milimétrica CAD sobre grafito #161A1E
+        let grid = '';
+        for (let x = 20; x < 560; x += 20) {
+          grid += `<line x1="${x}" y1="0" x2="${x}" y2="285" stroke="#222A32" stroke-width="${x % 100 === 0 ? 0.9 : 0.45}" />`;
+        }
+        for (let y = 20; y < 285; y += 20) {
+          grid += `<line x1="0" y1="${y}" x2="560" y2="${y}" stroke="#222A32" stroke-width="${y % 100 === 0 ? 0.9 : 0.45}" />`;
+        }
+
+        const axisY = 124;
+        const floorY = 206;
+        const clampX = 206;
+
+        const effectiveWithDva = Boolean(dva) && state.simMode === 'with';
+        const sinP = state.animating ? Math.sin(phase) : 0;
+        const cosP = state.animating ? Math.cos(phase) : 1;
+
+        // En modo Con DVA: carcasa completamente inmóvil (X1 = 0), Mo oscila en contrafase exacta (180°)
+        // En modo Sin DVA: motor oscila verticalmente en fase con F0 sin(ωt)
+        const yMotor = effectiveWithDva ? 0 : (state.animating ? -sinP * 11.5 : 0);
+        const yTip = effectiveWithDva ? (sinP * 19) : 0;
+
+        // Resortes de base k1 (conectan patas B3 con cimentación fija)
+        const footY = axisY + 48 + yMotor;
+        const spring1 = buildSpringPath(106, footY, floorY, 4, 5.5);
+        const spring2 = buildSpringPath(172, footY, floorY, 4, 5.5);
+
+        // Achurado de cimentación fija
+        let floorHatch = '';
+        for (let x = 70; x <= 216; x += 10) {
+          floorHatch += `<line x1="${x}" y1="${floorY}" x2="${x - 8}" y2="${floorY + 10}" stroke="#475569" stroke-width="1" />`;
+        }
+
+        // Posición de la masa excéntrica en el rotor izquierdo (gira con phase; arriba = +sinP)
+        const rotorCx = 50;
+        const rotorCy = axisY + yMotor;
+        const rotorR = 19;
+        const excX = rotorCx + Math.cos(phase) * (rotorR - 5);
+        const excY = rotorCy - Math.sin(phase) * (rotorR - 5);
+
+        // Aletas longitudinales de enfriamiento del motor WEG W22
+        let fins = '';
+        for (let fy = -27; fy <= 27; fy += 9) {
+          fins += `<line x1="94" y1="${axisY + fy}" x2="178" y2="${axisY + fy}" stroke="#475569" stroke-width="1.3" />`;
+        }
+
+        // Indicador de estado de vibración del motor (X1 = 0 vs X1 >> 0)
+        let motorStatusSvg = '';
+        if (effectiveWithDva) {
+          motorStatusSvg = `
+            <rect x="82" y="24" width="114" height="19" rx="2" fill="rgba(14,90,109,0.28)" stroke="#38BDF8" stroke-width="0.9" />
+            <text x="139" y="37" text-anchor="middle" fill="#67E8F9" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700">MOTOR X₁ = 0 (ESTABLE)</text>
+          `;
+        } else {
+          motorStatusSvg = `
+            <rect x="76" y="24" width="126" height="19" rx="2" fill="rgba(200,67,22,0.28)" stroke="#E87D57" stroke-width="0.9" />
+            <text x="139" y="37" text-anchor="middle" fill="#FCA5A5" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700">MOTOR VIBRANDO (X₁ ≫ 0)</text>
+            ${state.animating ? `
+              <path d="M 102 ${axisY - 66 + yMotor} Q 139 ${axisY - 78 + yMotor} 176 ${axisY - 66 + yMotor}" fill="none" stroke="#E87D57" stroke-width="1.3" stroke-dasharray="3 2" opacity="${(0.45 + Math.abs(sinP) * 0.55).toFixed(2)}" />
+              <line x1="68" y1="${axisY - 24 + yMotor}" x2="68" y2="${axisY + 24 + yMotor}" stroke="#E87D57" stroke-width="1.2" marker-start="url(#cad-arr-u)" marker-end="url(#cad-arr-d)" />
+            ` : ''}
+          `;
+        }
+
+        // Bloque del motor eléctrico horizontal WEG W22 B3
+        const motorSvg = `
+          <!-- Cimentación rígida y resortes k1 -->
+          <line x1="66" y1="${floorY}" x2="218" y2="${floorY}" stroke="#64748B" stroke-width="1.8" />
+          ${floorHatch}
+          <path d="${spring1}" fill="none" stroke="${effectiveWithDva ? '#67E8F9' : '#E87D57'}" stroke-width="1.4" />
+          <path d="${spring2}" fill="none" stroke="${effectiveWithDva ? '#67E8F9' : '#E87D57'}" stroke-width="1.4" />
+          <text x="139" y="${floorY + 21}" text-anchor="middle" fill="#8E98A2" font-family="IBM Plex Mono, monospace" font-size="9">BASE ELÁSTICA (k₁) · B3</text>
+
+          <!-- Cuerpo móvil del motor WEG W22 -->
+          <g transform="translate(0, ${yMotor.toFixed(2)})">
+            <!-- Flecha / eje izquierdo -->
+            <rect x="52" y="${axisY - 5}" width="32" height="10" fill="#94A3B8" stroke="#CBD5E1" stroke-width="0.9" />
+            <!-- Escudo delantero izquierdo -->
+            <path d="M 84 ${axisY - 32} L 92 ${axisY - 36} L 92 ${axisY + 36} L 84 ${axisY + 32} Z" fill="#25303A" stroke="#64748B" stroke-width="1.1" />
+            <!-- Carcasa cilíndrica principal con aletas -->
+            <rect x="92" y="${axisY - 36}" width="88" height="72" rx="2" fill="#1E2832" stroke="${effectiveWithDva ? '#67E8F9' : '#E87D57'}" stroke-width="1.3" />
+            ${fins}
+            <!-- Tapa trasera de ventilador -->
+            <path d="M 180 ${axisY - 35} Q 198 ${axisY - 33} 198 ${axisY - 16} L 198 ${axisY + 16} Q 198 ${axisY + 33} 180 ${axisY + 35} Z" fill="#25303A" stroke="#64748B" stroke-width="1.1" />
+            <!-- Caja de bornes superior -->
+            <rect x="116" y="${axisY - 52}" width="38" height="16" rx="1.5" fill="#25303A" stroke="#94A3B8" stroke-width="1.1" />
+            <line x1="116" y1="${axisY - 47}" x2="154" y2="${axisY - 47}" stroke="#64748B" stroke-width="0.9" />
+            <!-- Patas de montaje B3 -->
+            <path d="M 96 ${axisY + 36} L 116 ${axisY + 36} L 118 ${axisY + 48} L 94 ${axisY + 48} Z" fill="#334155" stroke="#94A3B8" stroke-width="1" />
+            <path d="M 162 ${axisY + 36} L 182 ${axisY + 36} L 184 ${axisY + 48} L 160 ${axisY + 48} Z" fill="#334155" stroke="#94A3B8" stroke-width="1" />
+            <!-- Brida de empotramiento del DVA en el costado derecho -->
+            <rect x="198" y="${axisY - 16}" width="8" height="32" fill="#334155" stroke="#94A3B8" stroke-width="1.1" />
+            <!-- Placa de carcasa -->
+            <rect x="110" y="${axisY - 10}" width="52" height="20" rx="1" fill="#151A1F" stroke="#475569" stroke-width="0.8" />
+            <text x="136" y="${axisY - 1}" text-anchor="middle" fill="#FAF8F4" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="700">WEG W22</text>
+            <text x="136" y="${axisY + 7.5}" text-anchor="middle" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="7.5">${m.carcasa}</text>
+          </g>
+
+          <!-- Disco rotor con masa excéntrica giratoria (F0 sin ωt) -->
+          <circle cx="${rotorCx}" cy="${rotorCy.toFixed(2)}" r="${rotorR}" fill="#1B232B" stroke="#94A3B8" stroke-width="1.4" />
+          <line x1="${rotorCx}" y1="${rotorCy.toFixed(2)}" x2="${excX.toFixed(1)}" y2="${excY.toFixed(1)}" stroke="#E87D57" stroke-width="1.2" stroke-dasharray="2 2" />
+          <circle cx="${rotorCx}" cy="${rotorCy.toFixed(2)}" r="3.2" fill="#CBD5E1" />
+          <circle cx="${excX.toFixed(1)}" cy="${excY.toFixed(1)}" r="4.2" fill="#C84316" stroke="#FAF8F4" stroke-width="1.1" />
+          <text x="${rotorCx}" y="${(rotorCy + rotorR + 13).toFixed(1)}" text-anchor="middle" fill="#E87D57" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600">F₀ sin(ωt)</text>
+          ${motorStatusSvg}
+        `;
+
+        // Viga en voladizo ASTM A36 + Contrapeso Mo
+        let dvaDrawing = '';
+        if (dva) {
+          const barMaxW = 198;
+          const ratio = Math.min(1, Math.max(0.26, dva.L / m.Lcarc));
+          const beamLen = ratio * barMaxW;
+          const thick = Math.max(5.5, Math.min(16, 4.5 + Math.sqrt(dva.d_mm) * 1.35));
+          const beamY0 = axisY + yMotor;
+          const tipX = clampX + beamLen;
+          const tipY = beamY0 + yTip;
+
+          const beamPath = buildEulerBernoulliPath(clampX, beamY0, beamLen, yTip, 20);
+          const mw = Math.max(26, Math.min(40, 22 + Math.log10(dva.Mo + 1) * 9));
+          const mh = Math.max(30, Math.min(48, 26 + Math.log10(dva.Mo + 1) * 10));
+
+          const scaleX = 82;
+          const scaleY = 262;
+          const scaleFull = 390;
+          const scaleBeam = (dva.L / m.Lcarc) * scaleFull;
+
+          if (effectiveWithDva) {
+            dvaDrawing = `
+              <!-- Eje de simetría -->
+              <line x1="${clampX}" y1="${axisY}" x2="${tipX + mw + 28}" y2="${axisY}" stroke="#4B5866" stroke-width="0.9" stroke-dasharray="10 4 2 4" />
+
+              <!-- Viga cilíndrica ASTM A36 (curva cúbica Euler-Bernoulli) -->
+              <path d="${beamPath}" fill="none" stroke="#38BDF8" stroke-width="${thick + 2}" stroke-opacity="0.22" />
+              <path d="${beamPath}" fill="none" stroke="#CBD5E1" stroke-width="${thick}" stroke-linecap="butt" />
+
+              <!-- Contrapeso Mo en contrafase 180° -->
+              <g transform="translate(${tipX.toFixed(1)}, ${tipY.toFixed(1)})">
+                <rect x="${(-mw * 0.12).toFixed(1)}" y="${(-mh / 2).toFixed(1)}" width="${mw.toFixed(1)}" height="${mh.toFixed(1)}" rx="2" fill="#0E5A6D" stroke="#67E8F9" stroke-width="1.5" />
+                <text x="${(mw * 0.38).toFixed(1)}" y="4" text-anchor="middle" fill="#FAF8F4" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700">Mo</text>
+              </g>
+
+              <!-- Cota superior: Longitud L -->
+              <line x1="${clampX}" y1="${axisY - 40}" x2="${clampX}" y2="${axisY - 68}" stroke="#E87D57" stroke-width="0.9" />
+              <line x1="${tipX.toFixed(1)}" y1="${axisY - 40}" x2="${tipX.toFixed(1)}" y2="${axisY - 68}" stroke="#E87D57" stroke-width="0.9" />
+              <line x1="${clampX + 4}" y1="${axisY - 58}" x2="${(tipX - 4).toFixed(1)}" y2="${axisY - 58}" stroke="#E87D57" stroke-width="1.1" marker-start="url(#cad-arr-l)" marker-end="url(#cad-arr-r)" />
+              <rect x="${((clampX + tipX) / 2 - 46).toFixed(1)}" y="${axisY - 73}" width="92" height="15" fill="#151A1F" stroke="#E87D57" stroke-width="0.8" />
+              <text x="${((clampX + tipX) / 2).toFixed(1)}" y="${axisY - 62.5}" text-anchor="middle" fill="#FAF8F4" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">L = ${f1(dva.L_mm)} mm</text>
+
+              <!-- Cota diámetro d -->
+              <text x="${(clampX + beamLen * 0.48).toFixed(1)}" y="${axisY + thick / 2 + 24}" text-anchor="middle" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">Ø ${dva.d_txt} (${f1(dva.d_mm)} mm)</text>
+
+              <!-- Etiquetas en punta: Mo y |X2| -->
+              <text x="${(tipX + mw * 0.88 + 8).toFixed(1)}" y="${(tipY - 5).toFixed(1)}" fill="#67E8F9" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">Mo = ${f2(dva.Mo)} kg</text>
+              <text x="${(tipX + mw * 0.88 + 8).toFixed(1)}" y="${(tipY + 9).toFixed(1)}" fill="#E87D57" font-family="IBM Plex Mono, monospace" font-size="9.5">|X₂| = ${f3(m.X2_mm)} mm</text>
+              ${state.animating ? `<text x="${(tipX + mw * 0.88 + 8).toFixed(1)}" y="${(tipY + 22).toFixed(1)}" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="8.5">180° contrafase</text>` : ''}
+
+              <!-- Barra comparativa L vs L_carcasa -->
+              <text x="${scaleX}" y="${scaleY - 7}" fill="#8E98A2" font-family="IBM Plex Mono, monospace" font-size="9">COMPARATIVA LONGITUDINAL: L = ${f1(dva.L_mm)} mm vs L_carcasa = ${m.Lc_mm} mm (${f1(dva.L_pct)}%)</text>
+              <rect x="${scaleX}" y="${scaleY}" width="${scaleFull}" height="7" fill="#232B33" stroke="#3B4652" stroke-width="0.8" />
+              <rect x="${scaleX}" y="${scaleY}" width="${Math.min(scaleFull, scaleBeam).toFixed(1)}" height="7" fill="#0E5A6D" />
+            `;
+          } else {
+            // Modo Sin DVA (vibrando): DVA atenuado en trazo punteado fantasma
+            dvaDrawing = `
+              <g opacity="0.32">
+                <line x1="${clampX}" y1="${axisY}" x2="${tipX.toFixed(1)}" y2="${axisY}" stroke="#94A3B8" stroke-width="${Math.max(3, thick * 0.7)}" stroke-dasharray="6 4" />
+                <rect x="${(tipX - mw * 0.12).toFixed(1)}" y="${(axisY - mh / 2).toFixed(1)}" width="${mw.toFixed(1)}" height="${mh.toFixed(1)}" rx="2" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4 3" />
+                <text x="${(tipX + mw * 0.38).toFixed(1)}" y="${axisY + 4}" text-anchor="middle" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="10">Mo</text>
+              </g>
+              <rect x="${clampX + 26}" y="${axisY - 52}" width="150" height="20" rx="2" fill="rgba(22,26,30,0.85)" stroke="#64748B" stroke-dasharray="3 2" />
+              <text x="${clampX + 101}" y="${axisY - 39}" text-anchor="middle" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">DVA DESACOPLADO</text>
+              <text x="${clampX + 101}" y="${axisY + 38}" text-anchor="middle" fill="#E87D57" font-family="IBM Plex Mono, monospace" font-size="9">Sin contrafase: la carcasa absorbe F₀</text>
+
+              <!-- Barra comparativa L vs L_carcasa -->
+              <text x="${scaleX}" y="${scaleY - 7}" fill="#64748B" font-family="IBM Plex Mono, monospace" font-size="9">COMPARATIVA LONGITUDINAL: L = ${f1(dva.L_mm)} mm vs L_carcasa = ${m.Lc_mm} mm (${f1(dva.L_pct)}%)</text>
+              <rect x="${scaleX}" y="${scaleY}" width="${scaleFull}" height="7" fill="#232B33" stroke="#3B4652" stroke-width="0.8" />
+              <rect x="${scaleX}" y="${scaleY}" width="${Math.min(scaleFull, scaleBeam).toFixed(1)}" height="7" fill="#475569" />
+            `;
+          }
+        } else {
+          dvaDrawing = `
+            <rect x="232" y="92" width="302" height="62" fill="rgba(166,52,41,0.16)" stroke="#A63429" stroke-dasharray="5 4" />
+            <text x="383" y="118" text-anchor="middle" fill="#FCA5A5" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700">SIN BARRA COMERCIAL VÁLIDA</text>
+            <text x="383" y="136" text-anchor="middle" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="9.5">k₂ = ${(m.k2 / 1000).toFixed(0)} kN/m excede límites ASTM A36</text>
+          `;
+        }
+
+        svg.innerHTML = `
+          <defs>
+            <marker id="cad-arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#E87D57" />
+            </marker>
+            <marker id="cad-arr-l" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 10 1 L 0 5 L 10 9 z" fill="#E87D57" />
+            </marker>
+            <marker id="cad-arr-u" viewBox="0 0 10 10" refX="5" refY="2" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 1 10 L 5 0 L 9 10 z" fill="#E87D57" />
+            </marker>
+            <marker id="cad-arr-d" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 1 0 L 5 10 L 9 0 z" fill="#E87D57" />
+            </marker>
+          </defs>
+          ${grid}
+          ${motorSvg}
+          ${dvaDrawing}
+        `;
+      }
+
+      function startAnim(m, dva) {
+        stopAnim();
+        animT0 = performance.now();
+        const tick = (now) => {
+          if (!state.animating) return;
+          const t = (now - animT0) / 1000;
+          const phase = t * 2 * Math.PI * 1.65;
+          drawCAD(m, dva, phase);
+          rafId = requestAnimationFrame(tick);
+        };
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function stopAnim() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         13. GRÁFICA DE RESPUESTA EN FRECUENCIA (MODELO SIN AMORTIGUAMIENTO ζ = 0)
+         ----------------------------------------------------------------------- */
+      function drawFRF(m) {
+        const svg = document.getElementById('frf-svg');
+        const tooltip = document.getElementById('frf-tooltip');
+        if (!svg) return;
+
+        const W = 500, H = 250;
+        const pad = { t: 28, r: 18, b: 38, l: 44 };
+        const pw = W - pad.l - pad.r;
+        const ph = H - pad.t - pad.b;
+
+        const rMin = 0.65, rMax = 1.35;
+        const yMax = 10;
+        const xOf = (r) => pad.l + ((r - rMin) / (rMax - rMin)) * pw;
+        const yOf = (v) => pad.t + ph - (Math.min(v, yMax) / yMax) * ph;
+
+        const mu = P.mu;
+
+        // Amplitud adimensional |X1 / X_est| sin amortiguamiento (1GDL)
+        const amp1 = (r) => {
+          const d = Math.abs(1 - r * r);
+          return d < 1e-4 ? yMax + 2 : Math.min(yMax + 2, 1 / d);
+        };
+
+        // Amplitud adimensional |X1 / X_est| sin amortiguamiento (2GDL sintonizado)
+        const amp2 = (r) => {
+          const r2 = r * r;
+          const d = Math.abs(r2 * r2 - (2 + mu) * r2 + 1);
+          return d < 1e-5 ? yMax + 2 : Math.min(yMax + 2, Math.abs(1 - r2) / d);
+        };
+
+        // Construir trazos SVG cortando limpiamente en las asíntotas
+        const buildPath = (fn) => {
+          const steps = 420;
+          let d = '';
+          let penDown = false;
+          for (let i = 0; i <= steps; i++) {
+            const r = rMin + (i / steps) * (rMax - rMin);
+            const v = fn(r);
+            if (v > yMax + 0.3) {
+              penDown = false;
+              continue;
+            }
+            const x = xOf(r).toFixed(1);
+            const y = yOf(v).toFixed(1);
+            d += penDown ? ` L ${x} ${y}` : ` M ${x} ${y}`;
+            penDown = true;
+          }
+          return d;
+        };
+
+        const r1 = m.N1 / m.N;
+        const r2 = m.N2 / m.N;
+        const xN1 = xOf(r1), xN = xOf(1), xN2 = xOf(r2);
+
+        const yTicks = [0, 2, 4, 6, 8, 10];
+        let gridLines = '';
+        yTicks.forEach(val => {
+          const y = yOf(val);
+          gridLines += `<line x1="${pad.l}" y1="${y}" x2="${pad.l + pw}" y2="${y}" stroke="#E3DDD2" stroke-width="1" />`;
+          gridLines += `<text x="${pad.l - 7}" y="${y + 3}" text-anchor="end" fill="#5A6068" font-family="IBM Plex Mono, monospace" font-size="9.5">${val}</text>`;
+        });
+
+        let xTicks = '';
+        [0.7, 0.85, 1.0, 1.15, 1.3].forEach(rt => {
+          const x = xOf(rt);
+          xTicks += `<text x="${x}" y="${pad.t + ph + 15}" text-anchor="middle" fill="#5A6068" font-family="IBM Plex Mono, monospace" font-size="9.5">${Math.round(rt * m.N)}</text>`;
+        });
+
+        // Etiquetas → ∞ en las asíntotas teóricas (ζ = 0)
+        const infMarkers = `
+          <text x="${xN1}" y="${pad.t + 11}" text-anchor="middle" fill="#C84316" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">→ ∞</text>
+          <text x="${xN}" y="${pad.t + 11}" text-anchor="middle" fill="#8A8F96" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">→ ∞</text>
+          <text x="${xN2}" y="${pad.t + 11}" text-anchor="middle" fill="#C84316" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700">→ ∞</text>
+        `;
+
+        svg.innerHTML = `
+          <defs>
+            <clipPath id="frf-clip"><rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" /></clipPath>
+          </defs>
+
+          <!-- Banda segura sombreada -->
+          <rect x="${xN1}" y="${pad.t}" width="${xN2 - xN1}" height="${ph}" fill="rgba(14, 90, 109, 0.11)" />
+
+          ${gridLines}
+
+          <!-- Líneas verticales N1, N, N2 -->
+          <line x1="${xN1}" y1="${pad.t}" x2="${xN1}" y2="${pad.t + ph}" stroke="#C84316" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="${xN2}" y1="${pad.t}" x2="${xN2}" y2="${pad.t + ph}" stroke="#C84316" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="${xN}" y1="${pad.t}" x2="${xN}" y2="${pad.t + ph}" stroke="#0E5A6D" stroke-width="1.1" stroke-dasharray="4 3" />
+
+          <!-- Curvas -->
+          <g clip-path="url(#frf-clip)">
+            <path d="${buildPath(amp1)}" fill="none" stroke="#8A8F96" stroke-width="1.6" stroke-dasharray="5 4" />
+            <path d="${buildPath(amp2)}" fill="none" stroke="#C84316" stroke-width="2.1" />
+          </g>
+
+          ${infMarkers}
+
+          <!-- Ejes -->
+          <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t + ph}" stroke="#5A6068" stroke-width="1.1" />
+          <line x1="${pad.l}" y1="${pad.t + ph}" x2="${pad.l + pw}" y2="${pad.t + ph}" stroke="#5A6068" stroke-width="1.1" />
+
+          <!-- Punto exacto de antirresonancia (|X1| = 0) -->
+          <circle cx="${xN}" cy="${yOf(0).toFixed(1)}" r="4" fill="#0E5A6D" stroke="#FAF8F4" stroke-width="1.5" />
+
+          <!-- Etiquetas N1, N, N2 -->
+          <text x="${xN1}" y="${pad.t - 8}" text-anchor="middle" fill="#C84316" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700">N₁=${Math.round(m.N1)}</text>
+          <text x="${xN}" y="${pad.t - 8}" text-anchor="middle" fill="#0E5A6D" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700">N=${m.N}</text>
+          <text x="${xN2}" y="${pad.t - 8}" text-anchor="middle" fill="#C84316" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700">N₂=${Math.round(m.N2)}</text>
+
+          ${xTicks}
+          <text x="${pad.l + pw / 2}" y="${H - 6}" text-anchor="middle" fill="#16181A" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">Velocidad de operación [RPM]</text>
+          <text x="13" y="${pad.t + ph / 2}" text-anchor="middle" fill="#16181A" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" transform="rotate(-90 13 ${pad.t + ph / 2})">|X₁ / X_est|</text>
+
+          <!-- Crosshair dinámico -->
+          <line id="frf-cross" x1="0" y1="${pad.t}" x2="0" y2="${pad.t + ph}" stroke="#16181A" stroke-width="0.9" stroke-dasharray="2 2" style="display:none;" />
+          <circle id="frf-dot" cx="0" cy="0" r="3.5" fill="#C84316" stroke="#FAF8F4" stroke-width="1.2" style="display:none;" />
+          <rect id="frf-hit" x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="transparent" style="cursor:crosshair;" />
+        `;
+
+        const hit = document.getElementById('frf-hit');
+        const cross = document.getElementById('frf-cross');
+        const dot = document.getElementById('frf-dot');
+
+        hit.addEventListener('mousemove', (e) => {
+          const rect = svg.getBoundingClientRect();
+          const sx = ((e.clientX - rect.left) / rect.width) * W;
+          const clampedX = Math.max(pad.l, Math.min(pad.l + pw, sx));
+          const r = rMin + ((clampedX - pad.l) / pw) * (rMax - rMin);
+          const rpm = r * m.N;
+          const hz = rpm / 60;
+          const v1 = amp1(r);
+          const v2 = amp2(r);
+
+          cross.setAttribute('x1', clampedX);
+          cross.setAttribute('x2', clampedX);
+          cross.style.display = 'block';
+
+          if (v2 <= yMax) {
+            dot.setAttribute('cx', clampedX);
+            dot.setAttribute('cy', yOf(v2));
+            dot.style.display = 'block';
+          } else {
+            dot.style.display = 'none';
+          }
+
+          tooltip.style.display = 'block';
+          tooltip.innerHTML =
+            `<div style="color:#E87D57;font-weight:700;">${Math.round(rpm)} RPM · ${hz.toFixed(2)} Hz</div>` +
+            `<div>Con DVA: <strong>${v2 > yMax ? '→ ∞ (resonancia)' : v2.toFixed(2)}</strong></div>` +
+            `<div style="color:#A2A9B1;">Sin DVA: ${v1 > yMax ? '→ ∞ (resonancia)' : v1.toFixed(2)}</div>`;
+        });
+
+        hit.addEventListener('mouseleave', () => {
+          cross.style.display = 'none';
+          dot.style.display = 'none';
+          tooltip.style.display = 'none';
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         14. EXPORTAR CSV DE RESULTADOS FILTRADOS
+         ----------------------------------------------------------------------- */
+      function exportFilteredCSV() {
+        const headers = [
+          'Carcasa','Categoria','Masa_kg','RPM','L_carcasa_mm','H_mm','J_kgm2',
+          'm2_kg','k2_N_m','F0_N','X2_mm','N1_rpm','N2_rpm','Num_opciones',
+          'DVA1_d_in','DVA1_L_mm','DVA1_Mo_kg','DVA2_d_in','DVA2_L_mm','DVA2_Mo_kg'
+        ];
+        const rows = filtered.map(m => [
+          m.carcasa, m.categoria, m.m1, m.N, m.Lc_mm, m.H_mm, m.J,
+          f3(m.m2), f1(m.k2), f2(m.F0), f3(m.X2_mm), f1(m.N1), f1(m.N2), m.nOp,
+          m.dva1 ? m.dva1.d_txt : '', m.dva1 ? f1(m.dva1.L_mm) : '', m.dva1 ? f2(m.dva1.Mo) : '',
+          m.dva2 ? m.dva2.d_txt : '', m.dva2 ? f1(m.dva2.L_mm) : '', m.dva2 ? f2(m.dva2.Mo) : ''
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+
+        const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `catalogo_DVA_filtrado_${filtered.length}_motores.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      /* -----------------------------------------------------------------------
+         15. EVENTOS DE LA CONSOLA DE FILTROS
+         ----------------------------------------------------------------------- */
+      function setWeightRange(lo, hi) {
+        let mn = Math.max(5, Math.min(1970, Math.round(Number(lo) || 5)));
+        let mx = Math.max(5, Math.min(1970, Math.round(Number(hi) || 1970)));
+        if (mn > mx) mn = mx;
+        state.minW = mn;
+        state.maxW = mx;
+        syncWeightControls();
+        applyFilters();
+      }
+
+      el.wMinSlider.addEventListener('input', () => {
+        const pMin = Math.min(Number(el.wMinSlider.value), Number(el.wMaxSlider.value));
+        setWeightRange(posToWeight(pMin), state.maxW);
+      });
+      el.wMaxSlider.addEventListener('input', () => {
+        const pMax = Math.max(Number(el.wMaxSlider.value), Number(el.wMinSlider.value));
+        setWeightRange(state.minW, posToWeight(pMax));
+      });
+      el.wMinInput.addEventListener('change', () => setWeightRange(el.wMinInput.value, state.maxW));
+      el.wMaxInput.addEventListener('change', () => setWeightRange(state.minW, el.wMaxInput.value));
+
+      el.presetBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [lo, hi] = WEIGHT_PRESETS[btn.dataset.preset];
+          setWeightRange(lo, hi);
+        });
+      });
+
+      function setLengthRange(lo, hi) {
+        let mn = Math.max(216, Math.min(1412, Math.round(Number(lo) || 216)));
+        let mx = Math.max(216, Math.min(1412, Math.round(Number(hi) || 1412)));
+        if (mn > mx) mn = mx;
+        state.minL = mn;
+        state.maxL = mx;
+        syncLengthControls();
+        applyFilters();
+      }
+
+      el.lMinSlider.addEventListener('input', () => setLengthRange(Math.min(Number(el.lMinSlider.value), state.maxL), state.maxL));
+      el.lMaxSlider.addEventListener('input', () => setLengthRange(state.minL, Math.max(Number(el.lMaxSlider.value), state.minL)));
+      el.lMinInput.addEventListener('change', () => setLengthRange(el.lMinInput.value, state.maxL));
+      el.lMaxInput.addEventListener('change', () => setLengthRange(state.minL, el.lMaxInput.value));
+
+      el.speedBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.speed = btn.dataset.speed;
+          applyFilters();
+        });
+      });
+
+      el.search.addEventListener('input', () => {
+        state.search = el.search.value;
+        applyFilters();
+      });
+
+      el.toggleNoSol.addEventListener('change', () => {
+        state.showNoSol = el.toggleNoSol.checked;
+        el.toggleNoSolWrap.classList.toggle('active', state.showNoSol);
+        renderWeightHistogram();
+        renderLengthHistogram();
+        applyFilters();
+      });
+
+      el.sortSelect.addEventListener('change', () => {
+        state.sort = el.sortSelect.value;
+        applyFilters();
+      });
+
+      function resetAll() {
+        state.minW = 5;
+        state.maxW = 1970;
+        state.minL = 216;
+        state.maxL = 1412;
+        state.speed = 'ALL';
+        state.search = '';
+        state.showNoSol = false;
+        state.sort = 'weight-asc';
+        el.search.value = '';
+        el.toggleNoSol.checked = false;
+        el.toggleNoSolWrap.classList.remove('active');
+        el.sortSelect.value = 'weight-asc';
+        syncWeightControls();
+        syncLengthControls();
+        applyFilters();
+      }
+
+      el.btnReset.addEventListener('click', resetAll);
+      el.btnExport.addEventListener('click', exportFilteredCSV);
+      el.btnPrintTop.addEventListener('click', () => window.print());
+
+      // Modal
+      const closeModal = () => el.modal.classList.remove('open');
+      el.btnOpenModal.addEventListener('click', () => el.modal.classList.add('open'));
+      el.btnCloseModal.addEventListener('click', closeModal);
+      el.modal.addEventListener('click', (e) => { if (e.target === el.modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+      /* -----------------------------------------------------------------------
+         16. INICIALIZACIÓN
+         ----------------------------------------------------------------------- */
+      syncWeightControls();
+      syncLengthControls();
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>
